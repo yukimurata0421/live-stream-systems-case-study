@@ -230,6 +230,42 @@ test("freshness boundaries accept numeric and ISO timestamps and reject invalid 
   }
 });
 
+test("null and undefined snapshots report missing data", () => {
+  for (const value of [null, undefined]) {
+    assert.equal(snapshotFreshness("twitch", value, 1793059000).state, "missing");
+  }
+});
+
+test("an unregistered source reports a configuration error even when its snapshot is missing", () => {
+  assert.throws(() => snapshotFreshness("unregistered", null, 1793059000), /unknown public source/i);
+});
+
+test("a snapshot must be a JSON object with the source schema", () => {
+  for (const value of [false, 42, PUBLIC_SOURCES.twitch.schema, []]) {
+    assert.equal(snapshotFreshness("twitch", value, 1793059000).state, "invalid_schema");
+  }
+});
+
+test("a timestamp array or an expanded year cannot establish freshness", () => {
+  const now = Date.UTC(2026, 10, 22) / 1000;
+  for (const generated_at of [["2026-11-22T00:00:00Z"], "+002026-11-22T00:00:00Z"]) {
+    const result = snapshotFreshness("twitch", {schema: PUBLIC_SOURCES.twitch.schema, generated_at}, now);
+    assert.deepEqual(result, {state: "invalid_timestamp", generatedAt: null, ageSeconds: null});
+  }
+});
+
+test("a current timestamp with the wrong schema reports invalid_schema", () => {
+  const now = 1793059000;
+  const snapshot = {schema: PUBLIC_SOURCES.relay.schema, generated_at: now};
+  assert.equal(snapshotFreshness("twitch", snapshot, now).state, "invalid_schema");
+});
+
+test("a date without a time reports invalid_timestamp even at UTC midnight", () => {
+  const midnight = Date.UTC(2026, 10, 21) / 1000;
+  const snapshot = {schema: PUBLIC_SOURCES.twitch.schema, generated_at: "2026-11-21"};
+  assert.equal(snapshotFreshness("twitch", snapshot, midnight).state, "invalid_timestamp");
+});
+
 test("a frozen previously fresh view expires without resetting or mutating its history", () => {
   const raw = {rel: {schema: PUBLIC_SOURCES.rel.schema, generated_at: 1793059000, items: [{value: 99.12}], tiers: []}};
   const original = JSON.stringify(raw);

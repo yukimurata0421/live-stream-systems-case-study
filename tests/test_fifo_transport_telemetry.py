@@ -29,6 +29,7 @@ def test_same_pid_new_connection_resets_socket_counter_not_process_generation(tm
     clock = [10.0]
     state = TransportTelemetry(77, 'engine:1:77', clock=lambda: clock[0])
     first = state.observe(parse_sockets(socket(ack=8_000_000), 77, (1936,)))
+    assert first['reconnections_observed_total'] == 0
     assert first['connection_generation'] == 1
     clock[0] += 1
     state.observe(parse_sockets(socket(ack=8_000_500), 77, (1936,)))
@@ -36,7 +37,8 @@ def test_same_pid_new_connection_resets_socket_counter_not_process_generation(tm
     clock[0] += 1
     state.observe({})
     state.line('[fifo @ 0x1] Recovery successful')
-    second = state.observe(parse_sockets(socket('b2', ack=2000, inode=1002), 77, (1936,)))
+    metrics = parse_sockets(socket('b2', ack=2000, inode=1002), 77, (1936,))
+    second = state.observe(metrics)
     assert second['ffmpeg_generation'] == first['ffmpeg_generation']
     assert second['connection_generation'] == 2 and second['reconnections_observed_total'] == 1
     assert second['fifo_recovery_reports_total'] == 1
@@ -48,8 +50,62 @@ def test_same_pid_new_connection_resets_socket_counter_not_process_generation(tm
     sink.write(second)
     events = [json.loads(x) for x in (tmp_path/'ffmpeg-transport-events.jsonl').read_text().splitlines()]
     assert len(events) == len(second['events'])
-    assert json.loads((tmp_path/'ffmpeg-transport.json').read_text())['connection_generation'] == 2
+    snapshot = json.loads((tmp_path/'ffmpeg-transport.json').read_text())
+    assert snapshot['schema'] == 'stream_v3.ffmpeg_transport.v1'
+    assert snapshot['connection_generation'] == 2
+    assert snapshot['socket_cookie'] == 'b2'
+    assert snapshot['tcp_metrics'] == metrics
+
+    old_id, new_id = first['connection_id'], snapshot['connection_id']
+    assert old_id and new_id and old_id != new_id
+    connections = [e for e in events if e['kind'] == 'tcp_connection_observed']
+    assert [(e['previous_connection_id'], e['connection_id'], e['initial']) for e in connections] == [
+        ('', old_id, True), (old_id, new_id, False),
+    ]
+    transitions = [e for e in events if e['kind'] == 'transport_state_changed']
+    assert [(e['previous'], e['state']) for e in transitions] == [
+        ('STARTING', 'TCP_ESTABLISHED'), ('TCP_ESTABLISHED', 'ACK_ADVANCING'),
+        ('ACK_ADVANCING', 'SOCKET_UNAVAILABLE'), ('SOCKET_UNAVAILABLE', 'TCP_ESTABLISHED'),
+    ]
     assert 'stream_v3_ffmpeg_transport_reconnections_total 1\n' in (tmp_path/'ffmpeg-transport.prom').read_text()
+
+
+@pytest.mark.parametrize('initial_ack', [0, 1])
+def test_last_ack_progress_time_only_advances_with_acknowledged_bytes(monkeypatch, initial_ack):
+    observed_at = '2026-11-22T00:00:00Z'
+    monkeypatch.setattr('stream_core.engine.transport_telemetry.utc_now', lambda: observed_at)
+    transport = TransportTelemetry(77, 'g')
+
+    def observe(ack):
+        return transport.observe(parse_sockets(socket(ack=ack), 77, (1936,)))
+
+    first = observe(initial_ack)
+    assert first['last_ack_progress_at'] == (observed_at if initial_ack else '')
+
+    observed_at = '2026-11-22T00:00:01Z'
+    progress = observe(initial_ack + 8)
+    assert progress['last_ack_progress_at'] == observed_at
+
+    observed_at = '2026-11-22T00:00:02Z'
+    unchanged = observe(initial_ack + 8)
+    assert unchanged['observed_at'] == observed_at
+    assert unchanged['last_ack_progress_at'] == progress['last_ack_progress_at']
+    assert observe(initial_ack + 4)['state'] == 'COUNTER_REGRESSION'
+
+
+def test_event_snapshot_accounts_for_history_lost_before_the_next_read():
+    transport = TransportTelemetry(77, 'g')
+    first = transport.observe({})
+    assert first['events_overwritten_total'] == 0
+    for _ in range(150):
+        transport.line('[fifo @ 0x1] queue overflow')
+
+    snapshot = transport.observe({})
+    events = snapshot['events']
+    lost = snapshot['events_overwritten_total']
+    assert lost > 0
+    assert lost == events[0]['sequence'] - 1
+    assert lost + len(events) == len(first['events']) + 150
 
 
 def test_counter_regression_is_unknown_and_ack_stall_requires_pending_data():
@@ -60,6 +116,52 @@ def test_counter_regression_is_unknown_and_ack_stall_requires_pending_data():
     assert state.observe(parse_sockets(socket(ack=100), 77, (1936,)))['state'] == 'TCP_ACK_STALLED'
     assert state.observe(parse_sockets(socket(ack=50), 77, (1936,)))['state'] == 'COUNTER_REGRESSION'
     assert state.observe(parse_sockets(socket(ack=200), 77, (1936,)))['state'] == 'ACK_ADVANCING'
+
+
+@pytest.mark.parametrize(('elapsed', 'send_q', 'notsent', 'unacked', 'expected'), [
+    (5.0, 0, 0, 0, 'TCP_ESTABLISHED'),
+    (3.99, 1, 0, 0, 'TCP_ESTABLISHED'),
+    (4.0, 1, 0, 0, 'TCP_ACK_STALLED'),
+    (4.0, 0, 1, 0, 'TCP_ACK_STALLED'),
+    (4.0, 0, 0, 1, 'TCP_ACK_STALLED'),
+])
+def test_unchanged_ack_stalls_after_four_seconds_with_pending_data(
+    elapsed, send_q, notsent, unacked, expected,
+):
+    now = 0.0
+    transport = TransportTelemetry(77, 'g', clock=lambda: now)
+    metrics = {
+        'socket_cookie': 'a1', 'socket_inode': '1001', 'bytes_acked': 100,
+        'send_q': send_q, 'notsent': notsent, 'unacked': unacked,
+    }
+    transport.observe(metrics)
+    now = elapsed
+    assert transport.observe(metrics)['state'] == expected
+
+
+def test_ack_progress_restarts_the_stall_timer():
+    now = 100.0
+    transport = TransportTelemetry(77, 'g', clock=lambda: now)
+    metrics = parse_sockets(socket(ack=100), 77, (1936,))
+    assert transport.observe(metrics)['state'] == 'TCP_ESTABLISHED'
+
+    now = 103.0
+    metrics = parse_sockets(socket(ack=120), 77, (1936,))
+    assert transport.observe(metrics)['state'] == 'ACK_ADVANCING'
+    now = 106.0
+    assert transport.observe(metrics)['state'] == 'TCP_ESTABLISHED'
+    now = 107.0
+    assert transport.observe(metrics)['state'] == 'TCP_ACK_STALLED'
+
+
+@pytest.mark.parametrize('missing', ['socket_cookie', 'socket_inode'])
+def test_partial_socket_identity_does_not_record_a_connection(missing):
+    transport = TransportTelemetry(77, 'g')
+    metrics = parse_sockets(socket(), 77, (1936,))
+    del metrics[missing]
+    observation = transport.observe(metrics)
+    assert observation['state'] == 'SOCKET_UNAVAILABLE'
+    assert observation['connections_observed_total'] == 0
 
 
 def test_unobserved_error_has_no_invented_recovery_duration():

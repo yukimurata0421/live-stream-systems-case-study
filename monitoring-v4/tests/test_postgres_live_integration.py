@@ -34,6 +34,7 @@ from stream_monitoring_v4.storage.postgres_schema import (
     DDL_V4,
     DDL_V5,
     DDL_V6,
+    DDL_V7,
     SCHEMA_VERSION,
     _statements,
     migrate,
@@ -226,7 +227,7 @@ class LivePostgresIntegrationTests(unittest.TestCase):
 
     def test_role_matrix_exporter_render_and_core_single_writer_lock(self) -> None:
         expected_surface = schema_surface(
-            DDL_V1 + DDL_V2 + DDL_V3 + DDL_V4 + DDL_V5 + DDL_V6
+            DDL_V1 + DDL_V2 + DDL_V3 + DDL_V4 + DDL_V5 + DDL_V6 + DDL_V7
         )
         with self.psycopg.connect(self.admin_dsn, autocommit=True) as admin:
             self.assertEqual(postgres_schema_surface(admin), expected_surface)
