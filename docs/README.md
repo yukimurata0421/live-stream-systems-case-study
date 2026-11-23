@@ -27,7 +27,7 @@ for a path that fits their role.
 | Does the running source match the reviewed release? | [Release provenance](v3/observation-release-provenance.md). |
 | Why was the previous recovery design replaced? | [Decision record](v3/oci-route-simplification-decision.md). |
 | Why were these hosts, CPU, and GPU selected? | [Hardware selection](hardware-selection.md). |
-| What do the 160 days actually measure? | [Continuity evidence](same-url-continuity-evidence.md). |
+| How was the same YouTube URL verified over 200 days? | [Continuity evidence](same-url-continuity-evidence.md). |
 | What was measured, tested, or left unknown? | [Scorecard](operational-scorecard.md). |
 | Where are the implementation and tests? | [Implementation review map](implementation-review-map.md). |
 | Is a moving clock proof of public playback? | [Observation layers](observability.md#video-observation-layers), then the [return-feed](v3/relay-clock-monitor.md) and [thumbnail](v3/twitch-thumbnail-monitor.md) contracts. |

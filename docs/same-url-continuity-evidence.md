@@ -1,15 +1,39 @@
 # Historical SLI And Same-URL Continuity Evidence
 
-This page keeps three evidence periods separate: the latest October URL-identity
-checkpoint, the earlier September checkpoint, and the fixed May/June 14-day and
-28-day availability review. A longer URL-observation period does not increase
-those older availability ratios or prove every delivered frame.
+## November 23, 2026 · 200 days of same-URL observation
+
+The retained May 6 observation and the November 23 checkpoint identify the
+same YouTube broadcast, `OpMzOBFwM7M`. **200 days, 13 hours, 27 minutes,
+47 seconds** elapsed between them. Daily checks began later, on May 28,
+after the move from the v2 runtime to v3.
+
+| Identity evidence | November 23 result |
+| --- | --- |
+| First retained observation (JST) | May 6 at 10:36:17 |
+| First and last ledger checkpoints (JST) | May 28 at 22:57:22 to November 23 at 00:04:04 |
+| Calendar dates with a checkpoint | 180 / 180, one baseline and 179 daily checkpoints |
+| URL and video identity | All 180 rows matched the reference watch-URL hash and both the selected and expected video-ID hashes |
+| Recorded URL changes, candidate-new-URL flags, force-live flags | 0 in each category |
+
+At 18:45:17 JST on November 23, one read-only transaction against the running
+monitor's ledger returned these counts. Its October 14 subset also reproduced
+the earlier 140-date result. At 18:45:37 JST, two separate public requests
+checked what a viewer's link pointed to. The channel's live page and the
+individual watch page returned the same canonical URL and video ID. YouTube's
+player metadata reported `OK` and `isLiveNow: true` on both.
+[Dated checkpoint and public page results](../publication/continuity-checkpoint-20261123.json)
+
+The ledger can miss changes between daily observations. The page checks read
+player metadata without playing audio or video. Viewer interruption time over
+the 200-day span remains unknown. For a narrower recovery measurement, the
+recorded k3s restart drill followed the encoder's socket and YouTube watch
+checks across the restart. [Measured drill](v3/single-node-dr-case-study.md#measured-drill)
 
 ## At-Least-160-Day Continuity Checkpoint
 
 From `2026-05-06 10:36:17 JST` to `2026-10-14 00:04:57 JST`, the retained
 identity record spans **160 days, 13 hours, 28 minutes, 40 seconds**. The public
-YouTube video ID is still `OpMzOBFwM7M` at the latest operational-ledger checkpoint.
+YouTube video ID was `OpMzOBFwM7M` at that October checkpoint.
 
 The October 14 read-only query was bound to the running monitoring process's
 state directory. One SQL read transaction returned:

@@ -9,7 +9,7 @@ evidence windows, not current service-health guarantees.
 | Result | Evidence | Limit |
 | --- | --- | --- |
 | Same-process output recovery | [FIFO measurements](v3/ffmpeg-fifo-measurements.md): repeated NVENC/AAC trials and corrected 12-second live exercise with observed ACK recovery around 1.95 s. | Initial rollout lost audio; public-player continuity and the full retry-exhaustion/restart cascade remain untested. |
-| 160-day same-URL observation | October 14 checkpoint; `140 / 140` ledger dates and zero recorded transitions. | Identity checks do not prove uninterrupted frames or all intraday states. |
+| 200-day same-URL observation | The [November 23 checkpoint](../publication/continuity-checkpoint-20261123.json) covers 180 / 180 daily ledger dates with zero recorded URL changes. Both YouTube pages reported the same video ID as live that evening. | Daily checks began May 28. Playback between observations was unmeasured. |
 | Diagnosed network and watchdog faults | Independent network checks and correlated restart logs. | Router/carrier ownership and the entire reception history remain unproven. |
 | Corrected one Twitch renewal exercise | New Twitch session, sampled video/audio, preserved YouTube handler after the correction. | The first exercise failed; later scheduled renewals and long reception soak are separate. |
 | Repaired current warnings and public freshness | Recent raw/monitoring agreement and fresh public snapshots after cache expiry. | Historical gaps and formal UNKNOWN results were preserved. |
@@ -71,7 +71,7 @@ without freezing their prose or section layout.
 
 | Area | Status | Public evidence | Residual risk |
 | --- | --- | --- | --- |
-| Same-watch-URL preservation | Measured / tested | `docs/same-url-continuity-evidence.md`, `docs/v3/youtube-lifecycle-safety.md`, resolver freshness tests | The October 14 checkpoint spans at least 160 days of URL observation and has `140 / 140` later-ledger checkpoint dates. The September `127-day / 107-date` record is retained as history. Neither establishes uninterrupted frames; the exact V2-to-V3 authority handoff was not logged separately. |
+| Same-watch-URL preservation | Measured / tested | [November, October and September checkpoints](same-url-continuity-evidence.md), [restart drill](v3/single-node-dr-case-study.md#measured-drill), resolver freshness tests | The first observation predates the daily ledger. The exact V2-to-V3 authority handoff and viewer-visible interruption duration remain unknown. |
 | Relay/fallback clock observation | Tested / dated short measurement | [Clock contract](v3/relay-clock-monitor.md), [October 22 evidence](v3/public-source-port-2026-10-22.md), paired-OCR, capture, binding and cache tests | Returned video and native forward counters do not establish public reception. The measured normal window was 90 seconds; current gaps are listed in current status. |
 | OCI files-only restore | Tested / documented | [Restore procedure](v3/oci-backup-and-restore.md), archive/authentication/placement tests | No new VM bootstrap or live recovery is established by the source port. |
 | Guarded restart gates | Tested | `src/watchers/decision/action_gate.py`, `src/watchers/youtube_health.py`, `ops/scripts/v3_shadow_acceptance.py`, `tests/test_v3_shadow_acceptance.py`, `src/stream_v2/recovery_orchestrator/gate.py` | These gates govern the arena-server monitor's restart requests in production. Public tests do not perform live mutation. |

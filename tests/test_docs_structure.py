@@ -221,7 +221,8 @@ class PublicDocsStructureTests(unittest.TestCase):
             "## System Architecture", 1
         )[0]
 
-        checkpoint = json.loads(read(ROOT / "publication" / "continuity-checkpoint.json"))
+        checkpoint_path = ROOT / "publication" / "continuity-checkpoint-20261123.json"
+        checkpoint = json.loads(read(checkpoint_path))
         self.assertEqual(checkpoint["schema"], "stream.public_continuity_checkpoint.v1")
         start = datetime.fromisoformat(checkpoint["measurement_start_jst"])
         endpoint = datetime.fromisoformat(checkpoint["measurement_endpoint_jst"])
@@ -243,8 +244,21 @@ class PublicDocsStructureTests(unittest.TestCase):
         self.assertEqual(checkpoint["ledger_rows"], sum(checkpoint["event_counts"].values()))
         self.assertFalse(checkpoint["production_mutation"])
         self.assertIn("uninterrupted frame delivery", evidence_snapshot)
+        self.assertEqual(checkpoint["live_url_hash_mismatch_count"], 0)
+        pages = checkpoint["public_page_checks"]
+        watch_url = f"https://www.youtube.com/watch?v={checkpoint['public_video_id']}"
+        self.assertEqual({row["entrypoint"] for row in pages}, {
+            "https://www.youtube.com/@yukimurata0421/live", watch_url,
+        })
+        for row in pages:
+            self.assertEqual(row["canonical_url"], watch_url)
+            self.assertEqual(row["video_id"], checkpoint["public_video_id"])
+            self.assertEqual(row["playability_status"], "OK")
+            self.assertIs(row["is_live_now"], True)
+            self.assertGreaterEqual(datetime.fromisoformat(row["checked_at_jst"]), endpoint)
 
         case_study = read(DOCS / "same-url-continuity-evidence.md")
+        self.assertIn(checkpoint_path.name, case_study)
         self.assertIn("At-Least-160-Day Continuity Checkpoint", case_study)
         self.assertIn("160 days, 13 hours, 28 minutes, 40 seconds", case_study)
         self.assertIn("140 / 140", case_study)

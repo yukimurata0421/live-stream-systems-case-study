@@ -37,7 +37,7 @@
       "decision": "Optional Airspy reception guard; preserve the durable one-extra-attempt cap, remove personal configuration writers and keep raw evidence private.",
       "before_sha256": "d2268fba12ef09d57e492f92569838989f651d84fc89d8e3d4d242420cac01ba",
       "source_sha256": "e8ad53fd1e34398253c585162a2f6dcda8703eb93cedf9ff68ecc85ed37db47f",
-      "public_sha256": "9ed4ed6051ff0924b8a9264d0270513f4223f0f12e2a836288f9c63fa3ac1daf",
+      "public_sha256": "aff718ff10596434cc62d862ef45d7e868001a92ca5e94f32ec6d62a6ec5eb5d",
       "port_date_jst": "2026-10-30",
       "pre_documentation_restructure_sha256": "00b596e75b50eaedbd3bed4ebc79e71d882e7049e72516aec95dfc0860ed015e",
       "documentation_restructure": "2026-10-20 reader-structure revision; see publication/docs-restructure-20261020.json.",
@@ -342,7 +342,7 @@
       "decision": "Selected FIFO recovery port; preserve public behavior, explicit observation injection, generic lab endpoints and English documentation.",
       "before_sha256": "0e2306b6149e8d3529e22ef67853b75aaf517b765a6ee4178f484e47d59e9a90",
       "source_sha256": null,
-      "public_sha256": "ae0da87b5fdcb4bf6c87b9991eebc7edd9d8faec65a5f796895c39257080fe45",
+      "public_sha256": "560e549a085886575e38cf3c29ae010f8596e45b61d10d9d761bfa94657856b8",
       "pre_hardware_selection_sha256": "e1fcb50d004b1acf7c7c79d457c62952161d199e9727f7619bb7fce5cd1ae260",
       "hardware_selection_change": "Link the dated hardware selection retrospective from existing reviewer and topology routes.",
       "pre_documentation_restructure_sha256": "3a14b689ef3c2c1307a39e2f2f40e6267e2bbc507ae430f846d373c2f667b197",
@@ -411,7 +411,7 @@
       "decision": "Selected maintenance notification behavior; preserve public localization, generic delivery-host binding and existing formal SLI semantics.",
       "before_sha256": "1beab3cd3e65147e0fa2d520275c2280dfa86884c6a345efefd32f2dc8469aed",
       "source_sha256": null,
-      "public_sha256": "1fd8540154e7ffdcd527840b6ec0295a443a1c36117cc9538167c43f69c2f5d5",
+      "public_sha256": "e604a3bd01c3eca8220c70198ce124538a958d3e1becb88c7b7a2073497cddb3",
       "port_date_jst": "2026-11-02",
       "documentation_restructure": "New single page for volatile state.",
       "pre_twitch_observation_public_sha256": "040eac29174151f51e473f7f85e4aa23ff994be0079b3d4c011623b6ec7864ca",
@@ -625,7 +625,7 @@
       "decision": "Selected FIFO recovery port; preserve public behavior, explicit observation injection, generic lab endpoints and English documentation.",
       "before_sha256": "43cf38222db06bcfb4e31e343283be8073426ea13da3779fbf8bba15ef3d21e2",
       "source_sha256": null,
-      "public_sha256": "465a9feebe3494eb1a3e34f022330a61b3cd272a450ea007b99e94397eb521db",
+      "public_sha256": "20562ae25bf6a3dd48ac07bf92266f2e200a376a5591d30b46480f18e1c628c9",
       "port_date_jst": "2026-10-24",
       "pre_documentation_restructure_sha256": "43b380c296bd113148adb6547477510fd2b6fb7f18a00534784320bfdf266013",
       "documentation_restructure": "2026-10-20 reader-structure revision; see publication/docs-restructure-20261020.json.",
@@ -694,7 +694,7 @@
       "decision": "curated-current-contract-and-dated-evidence",
       "before_sha256": "21cbf3ecfcc928b9661420cdbc42297986fd37d06758daf05e7cf9c26e72df63",
       "source_sha256": null,
-      "public_sha256": "b93b104c0a2a1f808054abbb9f9f8324b9d9e5655b78bf6c763a42be7f42ea34",
+      "public_sha256": "61c70aa82650bdc904c9a1a34fe0a78842240fc9816fc1488b16cf4024a14e08",
       "renamed_from": "docs/28-day-same-url-sli-case-study.md",
       "port_date_jst": "2026-10-22"
     },
@@ -3055,6 +3055,14 @@
       "port_date_jst": "2026-10-23"
     },
     {
+      "path": "publication/continuity-checkpoint-20261123.json",
+      "source_role": "public-evidence",
+      "decision": "Publish aggregate URL identity checks and timestamped public page metadata.",
+      "before_sha256": null,
+      "source_sha256": null,
+      "public_sha256": "5a66952d8aca66df3d679b3256b7aad2c8eff3e06f418bdb9f012cef4919511a"
+    },
+    {
       "path": "publication/continuity-checkpoint.json",
       "source_role": "public-evidence",
       "decision": "hiring-reader-summary-with-dated-evidence",
@@ -4457,7 +4465,7 @@
       "decision": "adapted-english-and-portable-bindings",
       "before_sha256": "f00a60e74106a91f741d481a5bdb6740868ce7ad8b7984b9ed3a568809c018cd",
       "source_sha256": "252ebbbed3ab9b440352c564d8cdbc7b62cc2de0e7a792c019dc1ecb41ab6161",
-      "public_sha256": "bcacf13e68a9030f12102a67befbe2d72e00e86a39ba77dc1db38b2733940ae3",
+      "public_sha256": "c1301ec543b40fbf9ac3f5d8f850869c2d9556e05dec0e9f74f5e39f63489595",
       "before_unicode_source_sha256": "ad687380f09c8a9fb2642a991732247c0a40a804df9838b2c4a1f5b9fa7fd070",
       "unicode_source_change": "English authored text; Unicode fixture values preserved with explicit escapes.",
       "port_date_jst": "2026-10-22",
@@ -7993,7 +8001,7 @@
     "publication/nvidia-smoke-recovery-policy-20261107.json",
     "publication/nvidia-smoke-pod-transitions-20261107.json"
   ],
-  "evidence_checkpoint_cutoff_jst": "2026-10-14T00:04:57+09:00",
+  "evidence_checkpoint_cutoff_jst": "2026-11-23T00:04:04+09:00",
   "documentation_audience": "hiring and technical reviewers",
   "localization": {
     "date_jst": "2026-10-14",

@@ -1,0 +1,57 @@
+{
+  "schema": "stream.public_continuity_checkpoint.v1",
+  "acquired_at_jst": "2026-11-23T18:45:17+09:00",
+  "measurement_start_jst": "2026-05-06T10:36:17+09:00",
+  "measurement_endpoint_jst": "2026-11-23T00:04:04+09:00",
+  "elapsed_days": 200,
+  "elapsed_remainder": "13:27:47",
+  "public_video_id": "OpMzOBFwM7M",
+  "acquisition": "Read-only transaction on the operational ledger in the running monitor's state directory.",
+  "table": "same_url_transition_ledger",
+  "ledger_first_checkpoint_jst": "2026-05-28T22:57:22+09:00",
+  "ledger_last_checkpoint_jst": "2026-11-23T00:04:04+09:00",
+  "ledger_rows": 180,
+  "checkpoint_calendar_days": 180,
+  "expected_checkpoint_calendar_days": 180,
+  "missing_checkpoint_dates": [],
+  "event_counts": {
+    "baseline": 1,
+    "daily_checkpoint": 179
+  },
+  "distinct_live_url_hashes": 1,
+  "ledger_url_hash_reference": "https://youtube.com/watch?v=OpMzOBFwM7M",
+  "live_url_hash_mismatch_count": 0,
+  "selected_video_hash_mismatch_count": 0,
+  "expected_video_hash_mismatch_count": 0,
+  "recorded_url_transitions": 0,
+  "ledger_candidate_new_url_count": 0,
+  "ledger_force_live_count": 0,
+  "historical_start_identity_source": "May 6 observation in the retained same-URL review",
+  "previous_checkpoint": "continuity-checkpoint.json",
+  "public_page_checks": [
+    {
+      "entrypoint": "https://www.youtube.com/@yukimurata0421/live",
+      "checked_at_jst": "2026-11-23T18:45:37+09:00",
+      "http_status": 200,
+      "canonical_url": "https://www.youtube.com/watch?v=OpMzOBFwM7M",
+      "video_id": "OpMzOBFwM7M",
+      "playability_status": "OK",
+      "is_live_now": true
+    },
+    {
+      "entrypoint": "https://www.youtube.com/watch?v=OpMzOBFwM7M",
+      "checked_at_jst": "2026-11-23T18:45:37+09:00",
+      "http_status": 200,
+      "canonical_url": "https://www.youtube.com/watch?v=OpMzOBFwM7M",
+      "video_id": "OpMzOBFwM7M",
+      "playability_status": "OK",
+      "is_live_now": true
+    }
+  ],
+  "limitations": [
+    "The first observation predates the daily ledger. Changes between checkpoints can go unobserved.",
+    "Public page results are point-in-time player metadata. Continuous audio and video delivery and viewer downtime were not measured.",
+    "The 14-day and 28-day availability reviews retain their original windows."
+  ],
+  "production_mutation": false
+}

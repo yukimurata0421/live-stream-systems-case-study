@@ -1,9 +1,10 @@
 # Current Status
 
-Last updated: 2026-11-13 JST (CRA FIFO connection-grace source port).
-Latest operated evidence summarized here: 2026-11-13 07:34 JST. This page is an
-index of retained checkpoints, not a live health report. The CRA checkpoint
-advances only its named integration scope; earlier subsystem limits remain.
+Last updated: 2026-11-23 JST (YouTube URL-identity checkpoint).
+
+The public URL check ran at 18:45 JST on November 23. The CRA
+checkpoint below was recorded on November 13 at 07:34 JST. Each row describes
+its own observation window.
 Full earlier wording remains in the
 [status archive](status-history-2026-11-03.md).
 
@@ -22,7 +23,7 @@ Full earlier wording remains in the
 | Recovery notification wording | The stale pending marker was removed; consistency tests reject contradictory recovery messages. [Correction](../publication/recovery-notification-marker-20261102.json) and [regression check](../publication/recovery-notification-consistency-20261102.json). | Natural CLI execution was checked; the corrected message was not resent to an external receiver. |
 | External watchdog | OCI Monitoring/Notifications delivered both absence and recovery transitions to Slack in a bounded validation series. [Watchdog contract](v3/external-watchdog.md). | The production alarm was retained; region/provider correlation, long-absence reset and human acknowledgment remain limits. |
 | Direct fallback | The October 31 rule passed isolated media, clock and changing-observation tests. [Decision contract](v3/fallback-decision-contract.md#evidence-status). | The October 20 production relay-stop drill used an earlier rule. Current-rule YouTube ingest selection and gap-free failover are not established. |
-| Same YouTube URL | October 14 retained checkpoint: 140 / 140 ledger dates, zero recorded URL transitions. [Continuity evidence](same-url-continuity-evidence.md). | URL identity at checkpoints, not uninterrupted frames or later availability. |
+| Same YouTube URL | November 23 checkpoint, 180 / 180 ledger dates and zero recorded URL changes. The public channel and watch pages returned the same live video ID. [Continuity evidence](same-url-continuity-evidence.md). | Viewer playback between observations remains unmeasured. |
 
 ## Production Route
 

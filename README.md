@@ -15,8 +15,9 @@ city and airport markers.*
 
 ## 30-Second Summary
 
-I built and operate a continuous aircraft-map stream on a home network.
-It combines live aircraft data, weather, and music. Adding Twitch had to
+I built and operate an aircraft-map stream on a home network. Viewers could
+use the same YouTube link before and after I moved the stream to Kubernetes.
+The stream combines live aircraft data, weather, and music. Adding Twitch had to
 preserve the existing YouTube Live broadcast without requiring two permanent
 uploads from home. One feed therefore goes to an Oracle Cloud Infrastructure
 (OCI) relay, which forwards it to both platforms. If the relay route to
@@ -39,15 +40,17 @@ implementation and dated results.
 
 ## Evidence Snapshot
 
-**At least 160 days of same-URL observation**, from May 6 through October 14,
-2026. The YouTube video ID stayed the same at the reviewed checkpoints.
-The later daily record began on May 28 and contains **140 / 140 checkpoint
-dates**, with **zero recorded URL transitions**.
+**At least 200 days of same-URL observation.** The YouTube broadcast first
+observed on May 6, 2026 had the same video ID, `OpMzOBFwM7M`, at the
+November 23 checkpoint. Daily records began May 28 and cover **180 / 180
+JST dates**, with zero recorded URL changes. Later on November 23, YouTube's
+public channel and watch pages both identified that broadcast as live.
 
-This measures URL preservation, **not uninterrupted frame delivery**. Network
-outages and restarts occurred. The latest checkpoint is
-`2026-10-14 00:04:57 JST`; it is not a promise about every frame or later state.
-See [the dated evidence and counting method](docs/same-url-continuity-evidence.md).
+A [k3s restart drill](docs/v3/single-node-dr-case-study.md#measured-drill)
+shows what happened during one disruption. The encoder kept its connection
+and the watch URL stayed the same at the sampled checks. Viewer downtime and
+uninterrupted frame delivery over the full period remain unmeasured.
+[Checkpoint, dates and counting method](docs/same-url-continuity-evidence.md)
 
 | What the project demonstrates | Evidence |
 | --- | --- |
@@ -148,8 +151,8 @@ The [case studies](docs/operational-case-studies.md) connect each lesson to its 
 
 ## Claims And Limits
 
-The October 14 checkpoint extends the URL-identity record. It does not extend
-older availability ratios or prove uninterrupted video/audio. Current warnings,
+The November 23 checkpoint extends the URL-identity record. The availability
+ratios still cover their original May and June review windows. Current warnings,
 missing measurements, and actual delivery faults are treated separately.
 
 Production relay-stop fallback was exercised on October 20 under an earlier
