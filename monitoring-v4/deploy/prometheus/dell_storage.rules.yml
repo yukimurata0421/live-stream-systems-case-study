@@ -1,0 +1,92 @@
+groups:
+  - name: stream-v3-dell-storage
+    interval: 30s
+    rules:
+      # Record the source time only for a complete, verified sample from one target.
+      - record: stream_v3:dell_storage_sample_at
+        expr: |
+          max(
+            stream_v3_dell_storage_sampled_at{job="stream_v3_dell_storage"}
+            and (stream_v3_dell_storage_valid{job="stream_v3_dell_storage"} == 1)
+            and (up{job="stream_v3_dell_storage"} == 1)
+            and (time() - timestamp(up{job="stream_v3_dell_storage"}) <= 75)
+            and (time() - stream_v3_dell_storage_sampled_at{job="stream_v3_dell_storage"} >= -2)
+            and (time() - stream_v3_dell_storage_sampled_at{job="stream_v3_dell_storage"} <= 120)
+            and on() (count({job="stream_v3_dell_storage",__name__=~"stream_v3_dell_storage_.+"}) == 22)
+          )
+      - record: stream_v3:dell_storage_headroom_bytes
+        expr: |
+          max(stream_v3_dell_storage_available_bytes{job="stream_v3_dell_storage"}
+            - stream_v3_dell_storage_reserve_bytes{job="stream_v3_dell_storage"})
+          and stream_v3:dell_storage_sample_at
+      - record: stream_v3:dell_storage_free_inode_ratio
+        expr: |
+          max(stream_v3_dell_storage_inodes_free{job="stream_v3_dell_storage"}
+            / stream_v3_dell_storage_inodes{job="stream_v3_dell_storage"})
+          and stream_v3:dell_storage_sample_at
+      # Keep warnings, unpinned images and missing observations on the dashboard.
+      # Levels are 0 healthy, 1 caution, 2 critical. A missing sample has no level.
+      - record: stream_v3:dell_storage_pressure_level
+        expr: |
+          (
+            (
+              (stream_v3:dell_storage_headroom_bytes <= max(stream_v3_dell_storage_parallel_bytes{job="stream_v3_dell_storage"}))
+              or (stream_v3:dell_storage_free_inode_ratio <= 0.05)
+              or (max(stream_v3_dell_storage_pressure{job="stream_v3_dell_storage"}) == 1)
+              or (max(stream_v3_dell_storage_taint{job="stream_v3_dell_storage"}) == 1)
+            ) * 0 + 2
+            or (
+              (stream_v3:dell_storage_headroom_bytes <= max(stream_v3_dell_storage_capacity_bytes{job="stream_v3_dell_storage"}) * 0.04)
+              or (stream_v3:dell_storage_free_inode_ratio <= 0.10)
+              or (
+                (predict_linear(stream_v3:dell_storage_headroom_bytes[30m], 4 * 3600) < 0)
+                and (count_over_time(stream_v3:dell_storage_headroom_bytes[30m]) >= 50)
+                and (changes(stream_v3:dell_storage_sample_at[30m]) >= 25)
+              )
+            ) * 0 + 1
+            or vector(0)
+          ) and stream_v3:dell_storage_sample_at
+      - record: stream_v3:dell_storage_images_level
+        expr: |
+          (
+            (
+              (max(stream_v3_dell_storage_workload_drift{job="stream_v3_dell_storage"}) == 1)
+              or (max(stream_v3_dell_storage_images_exact{job="stream_v3_dell_storage"})
+                  != max(stream_v3_dell_storage_images_required{job="stream_v3_dell_storage"}))
+            ) * 0 + 2
+            or (max(stream_v3_dell_storage_images_pinned{job="stream_v3_dell_storage"})
+                  != max(stream_v3_dell_storage_images_required{job="stream_v3_dell_storage"})) * 0 + 1
+            or vector(0)
+          ) and stream_v3:dell_storage_sample_at
+      # 0 idle, 1 waiting, 2 requested replicas Ready, 3 missing Deployment.
+      - record: stream_v3:dell_storage_backup_state
+        expr: |
+          (
+            (max(stream_v3_dell_storage_backup_present{job="stream_v3_dell_storage"}) == 0) * 0 + 3
+            or (max(stream_v3_dell_storage_backup_desired{job="stream_v3_dell_storage"}) == 0)
+            or (max(stream_v3_dell_storage_backup_ready{job="stream_v3_dell_storage"})
+                < max(stream_v3_dell_storage_backup_desired{job="stream_v3_dell_storage"})) * 0 + 1
+            or vector(2)
+          ) and stream_v3:dell_storage_sample_at
+      - alert: StreamV3DellBackupNotReady
+        expr: stream_v3:dell_storage_backup_state == 1
+        for: 90s
+        labels:
+          component: dell-storage
+          severity: critical
+        annotations:
+          summary: The requested YouTube backup has too few Ready replicas
+      - alert: StreamV3DellStoragePressure
+        expr: stream_v3:dell_storage_pressure_level == 2
+        labels:
+          component: dell-storage
+          severity: critical
+        annotations:
+          summary: Stream disk space or inodes are critical or the node reports disk pressure
+      - alert: StreamV3DellRecoveryImagesUnsafe
+        expr: stream_v3:dell_storage_images_level == 2
+        labels:
+          component: dell-storage
+          severity: critical
+        annotations:
+          summary: A recovery image or workload is missing or differs from its expected identity

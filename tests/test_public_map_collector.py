@@ -81,6 +81,9 @@ class PublicMapCollectorTests(unittest.TestCase):
 
         items = {item["id"]: item for item in payload["items"]}
         self.assertEqual(payload["summary"]["total"], 24)
+        self.assertEqual(len(items), payload["summary"]["total"])
+        self.assertIn("cra_issue", items)
+        self.assertNotIn("observability", items)
         self.assertEqual(items["map_delivery_issue"]["state"], "ok")
         self.assertEqual(items["map_weather_issue"]["state"], "ok")
         self.assertEqual(items["map_sample_age"]["group"], "Map Runtime")

@@ -1,6 +1,6 @@
 # Current Status
 
-Last updated: 2026-11-23 JST (YouTube URL-identity checkpoint).
+Last updated: 2026-12-24 JST (storage and publication checks).
 
 The public URL check ran at 18:45 JST on November 23. The CRA
 checkpoint below was recorded on November 13 at 07:34 JST. Each row describes
@@ -12,6 +12,7 @@ Full earlier wording remains in the
 
 | Area | Latest retained result | Scope and remaining limit |
 | --- | --- | --- |
+| [Storage and recovery](v3/stream-storage.md) | Following the [December 23 eviction](operational-case-studies.md#13-one-full-disk-blocked-both-senders), the December 24 09:43:22 JST sample showed 42.9 GB above the reserve, 9/9 images protected and no backup request. The public projection matched at 09:46:17. | Hardware procurement delays separate storage. Both senders still depend on one node. Startup under host loss and pin retention across a reboot remain unverified. |
 | CRA FIFO connection grace | Connection generation, cookie and inode now reset stall evidence and restart the grace window. The corrected agent and its post-deployment state were checked on November 13. [Failure, correction and evidence](../recovery-control/docs/fifo-connection-grace.md). | New-connection timing was tested in isolation, including a real-time 90-second wait. No new production FIFO switch or real CRA intervention was observed by that checkpoint; public examples remain disabled. |
 | CRA migration | Signed policy v3 enforce on the existing typed v2 Executor, separate Pod API observer, Prometheus/Loki and four-host integration checked through November 13. [Checkpoint](v3/cra-observability-closure.md), [source guide](../monitoring-v4/docs/cra-observability.md). | Public examples remain disabled; real CRA intervention, continuous player AV and historical UNKNOWN reconciliation are not established. |
 | Maintenance notifications | The November 6 source port classifies planned audio/YouTube residuals using fresh maintenance facts and complete normal evidence outside the planned intervals. [Contract](v3/manual-maintenance.md#maintenance-aware-notifications), [port record](../publication/maintenance-notifications-port-20261106.json). | Synthetic source validation; formal SLI/history and independent alarms remain intact. This port performed no production deployment or provider/player verification. |

@@ -1,0 +1,131 @@
+{
+  "schema": "stream.public_port_record.v1",
+  "port_date_jst": "2026-12-24",
+  "prepared_at_jst": "2026-12-24T21:42:36+09:00",
+  "role": "documentation",
+  "scope": "December 23 eviction timeline, December 24 checkpoints, operating limits and hardware procurement delay.",
+  "base_public_commit": "dd88d3f6eedc743fba4378e7fc3ad16a984a7dde",
+  "reconciliation_id": "stream-storage-20261224",
+  "companion_record": "publication/stream-storage-code-port-20261224.json",
+  "preparation": {
+    "deployment_performed": false,
+    "notification_sent": false,
+    "production_runtime_changed": false,
+    "git_publication": "Git history and the workflow for the pushed commit establish publication separately."
+  },
+  "boundaries": [
+    "Production target, signing material, accounts, notification destinations, live JSON, raw logs and deployment registries excluded.",
+    "This source revision is distinct from the operated releases. Hardware separation is still pending."
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "before_public_sha256": "aff718ff10596434cc62d862ef45d7e868001a92ca5e94f32ec6d62a6ec5eb5d",
+      "source_sha256": null,
+      "public_sha256": "32f7c8897eedaf52845400e5a51dc732b9a2b3332cdd10a6b705659ac6e0f4c9",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    },
+    {
+      "path": "deploy/k3s/README.md",
+      "before_public_sha256": "aba5f5dda0249e60b1cd23811943db680dd3e47e30a8137bf0508291b9f6113a",
+      "source_sha256": null,
+      "public_sha256": "37334e612bff75be1984e578460323716275d4224d047bb725701c10d2402b29",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    },
+    {
+      "path": "docs/00_INDEX.md",
+      "before_public_sha256": "8069d52ff1b37bfd9fc95a5cffbe06a003440787cd0df8e67a063881a5d208e1",
+      "source_sha256": null,
+      "public_sha256": "a139e5978846412c44d3ab19620d7b161405ca0703ff702d73bba486c7d1f149",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    },
+    {
+      "path": "docs/README.md",
+      "before_public_sha256": "560e549a085886575e38cf3c29ae010f8596e45b61d10d9d761bfa94657856b8",
+      "source_sha256": null,
+      "public_sha256": "0a635a7cda935ea463b651eecc72cfe6a705409e26757cb1cbf7ebe5f962eeaa",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    },
+    {
+      "path": "docs/current-status.md",
+      "before_public_sha256": "e604a3bd01c3eca8220c70198ce124538a958d3e1becb88c7b7a2073497cddb3",
+      "source_sha256": null,
+      "public_sha256": "704085c1643677cb95d0063ac366c223899bf07e6ac97a40f6fab0796632ab49",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    },
+    {
+      "path": "docs/observability.md",
+      "before_public_sha256": "780f12590641484c2e11de38846deacc61e2a53d5e785eeabdb78e179cccb50c",
+      "source_sha256": null,
+      "public_sha256": "7ec348aff5909fa260c3fd01eaed6dd7988b7e3e7618d627ac0c4762dc2ddd2a",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    },
+    {
+      "path": "docs/operational-case-studies.md",
+      "before_public_sha256": "c95b2affabaca485544b9942336c5d7c2bd041d53824d5619ba9dbd52e8f3aef",
+      "source_sha256": null,
+      "public_sha256": "22e3559d747c08789b5a5c9a563711cd2cb663b3fcac79dd0a4335b1e863bdcb",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    },
+    {
+      "path": "docs/v3/notification-and-auto-recovery.md",
+      "before_public_sha256": "53d85f593f7addd255370c88bd0aa1bc492cbb2a3fad925fce5804f26681b855",
+      "source_sha256": null,
+      "public_sha256": "8b3cf44bf523ee86ecc7ac04776d2a4552f6f67eac7d9d3605ef276a036a9925",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    },
+    {
+      "path": "docs/v3/public-publisher-boundary.md",
+      "before_public_sha256": "cbf0b1b2d17ee1807961b818f29983c438acf16bd796bdf98623018f37260a0e",
+      "source_sha256": null,
+      "public_sha256": "15ca0a5d3a9bb9283794464d95fd33d49a10efa7efbdeb842ac5843576da30f4",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    },
+    {
+      "path": "docs/v3/single-node-dr-case-study.md",
+      "before_public_sha256": "2fb468fee87ffc453017e92ec0a78ebaf7ad85190095a471311c8a2963cb46e1",
+      "source_sha256": null,
+      "public_sha256": "0cf5d3bc36a669cdba9bed2c134601c4c77f677b8b75b6a53d519ecd74a52c6c",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    },
+    {
+      "path": "docs/v3/stream-storage.md",
+      "before_public_sha256": null,
+      "source_sha256": null,
+      "public_sha256": "fb4a5250385018cacd5b68c549ca0f8c35595e9819d17737fb43f13919ba371f",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    },
+    {
+      "path": "monitoring-v4/README.md",
+      "before_public_sha256": "51a9a8f1e002f4f14e7513233e858c33eeec45f85846bba6f88a9a0a7bd66b62",
+      "source_sha256": null,
+      "public_sha256": "610d014f5541aa8e64aa1b73ed15c05040496ce29142d4a28ca842c1ff1164c3",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    },
+    {
+      "path": "ops/public-publisher/site/README.md",
+      "before_public_sha256": "311ce49940d3f99753b8a8fa921e0c81c387f2a41a54f11cd09cc9bb334cdbc9",
+      "source_sha256": null,
+      "public_sha256": "139a741352f5dc99fea5121251b4f9bdbfd3a69167793184ef79a0c6b413ddf6",
+      "adaptation": "Public documentation with bounded evidence and links to the owning contract."
+    }
+  ],
+  "evidence_window_jst": {
+    "incident": "2026-12-23T07:59:56+09:00",
+    "sender_reconnected": "2026-12-23T08:32:32+09:00",
+    "relay_recovered": "2026-12-23T08:33:22+09:00",
+    "public_sample": "2026-12-24T09:43:22+09:00",
+    "compared_at": "2026-12-24T09:46:17+09:00"
+  },
+  "local_verification": {
+    "scope": "Offline checks for the selected public changes. No deployment or external notification.",
+    "stream_focused_tests_passed": 91,
+    "monitoring_suite_passed": 636,
+    "monitoring_suite_skipped": "Six integration tests require a disposable PostgreSQL database.",
+    "node_interface_and_worker_tests_passed": 32,
+    "browser_scenarios": "18 views at widths from 320 to 1440 pixels covering normal, caution, critical, old and missing observations.",
+    "prometheus": "Nine rules checked with promtool. An isolated Prometheus 3.5.0 instance accepted all 25 dashboard queries and evaluated signed synthetic inputs at the configured cadence.",
+    "local_notification_receiver": "Zero warning messages, three critical openings, no repeats or false resolutions during a gap, then three resolutions after two distinct readings.",
+    "limits": "No production image GC, reboot, backup start, host-loss exercise or viewer reception check was performed during this port."
+  }
+}

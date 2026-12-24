@@ -35,6 +35,16 @@ record](../publication/twitch-api-deadline-20261027.json).
 The milestone measurements below predate this update; they are historical
 validation results, not current deployment or elapsed-time qualification.
 
+## Stream Storage
+
+The [receiver](src/stream_monitoring_v4/compatibility/dell_storage.py)
+verifies signed storage facts before exposing numeric gauges on loopback.
+The [rules](deploy/prometheus/dell_storage.rules.yml) and
+[dashboard](deploy/grafana/stream-v3-dell-storage.json) separate warnings
+from the three [critical notification conditions](../docs/v3/stream-storage.md#monitoring-and-notification).
+The [offline tests](tests/test_dell_storage.py) use synthetic identities and
+no real notification endpoint.
+
 ## Current public milestone
 
 The repository now contains the R0-R6 credential-free shadow path, including

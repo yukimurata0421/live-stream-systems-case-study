@@ -49,3 +49,7 @@ ops/public-publisher/site/public/stream-v3-*.html
 ops/public-publisher/site/cloudflare-worker/node_modules/
 ops/public-publisher/site/cloudflare-worker/.wrangler/
 ops/public-publisher/site/cloudflare-worker/wrangler.toml
+
+# A deployment-specific node identity and image inventory must stay local.
+configs/observation/dell-storage-target.json
+ops/scripts/dell-storage-target.json

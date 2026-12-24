@@ -343,9 +343,53 @@ transitions between states, not only the states.
 [Revision history](v3/fallback-policy-revisions.md) ·
 [Current decision contract](v3/fallback-decision-contract.md)
 
+## 13. One Full Disk Blocked Both Senders
+
+On December 23, 2026, Kubernetes evicted the main streaming Pod. The
+replacement and the direct YouTube backup depended on the same disk. The
+controller accepted the backup request, but the scheduler had nowhere to
+place either Pod. YouTube and Twitch both lost the primary feed.
+
+**Why the disk filled.** A release for another workload added about 411 MiB
+of files and a 497 MiB working copy without checking how much space the
+two copies would leave for the stream. The roughly 908 MiB contributed to pressure.
+The records do not account for every concurrent write. Available space at
+eviction was 24.85 GB, about 151 MiB below the kubelet threshold. Automatic
+image cleanup also removed dependencies required for recovery.
+
+| December 23, JST | Observation |
+| --- | --- |
+| 07:59:56 | The Pod was evicted and the previous sender connection stopped. |
+| 08:00:43 | The controller requested a backup replica. Disk pressure blocked scheduling. |
+| 08:27:14 | Moving working files and retained test data off the disk brought free space to 79.13 GB. |
+| 08:30–08:32 | Operators restored the missing images. The pressure condition cleared at 08:31:37. The main container started at 08:32:13 and the backup at 08:32:28. |
+| 08:32:32 | The main sender recorded a new connection. Acknowledged bytes then advanced. |
+| 08:33:22 | The relay output to YouTube advanced and the controller reported recovery. |
+| 08:46:20–08:46:34 | After the backup stopped, separate YouTube and Twitch player samples showed the map, an advancing clock and decoded audio. |
+
+The sender connection gap was **32 minutes 36 seconds**. Each viewing
+session could have experienced a different interruption. YouTube kept its
+watch URL and Twitch started a new session on the same channel. The Twitch
+renewal at midnight on December 24 was a separate scheduled event.
+
+**What changed on December 24.** Release checks now count simultaneous
+writes. The operator verified all nine recovery images and protected them
+against automatic cleanup. A 55 GB plan was refused in a read-only check.
+The 09:43:22 JST observation reached the public page with 42.9 GB of
+headroom above the reserve, nine of nine images protected and no backup
+request. The monitoring host, publisher and public response agreed when
+compared at 09:46:17. This checkpoint did not exercise another failover.
+
+**What remains.** Separate storage is pending because hardware procurement
+takes time. The backup host is still undecided. Until the dependencies are
+separated, the [release guard and critical notifications](v3/stream-storage.md)
+reduce exposure to another full disk while a host failure can still disable
+both senders.
+
 ## Evidence And Reading Boundaries
 
-The October accounts were curated from retained deployment, renewal,
+The December account uses the eviction event, recovery observations and
+next-day checks. The October accounts use retained deployment, renewal,
 qualification-failure, and warning/cache-recovery records. Private logs,
 addresses, credentials, process identities, and raw artifacts are excluded.
 [Source provenance](../publication/source-map.json) identifies the public files;

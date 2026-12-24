@@ -1,0 +1,8 @@
+- job_name: stream_v3_dell_storage
+  scrape_interval: 30s
+  scrape_timeout: 12s
+  honor_timestamps: false
+  sample_limit: 30
+  body_size_limit: 16KB
+  static_configs:
+    - targets: ['127.0.0.1:9131']

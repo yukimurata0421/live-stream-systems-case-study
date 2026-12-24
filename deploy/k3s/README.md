@@ -42,6 +42,13 @@ On a non-k3s development host this may report missing cluster/build
 prerequisites. On the Dell delivery node and the HP ProDesk observability node
 it should pass for the overlay each host owns before running the apply command.
 
+Every non-shadow preflight also runs the [storage guard](../../docs/v3/stream-storage.md).
+Provide a local, verified target inventory and use `--peak-bytes` and
+`--peak-inodes` for peak simultaneous writes. The guard refuses unknown
+targets, stale measurements and plans that would consume the stream
+reserve. A successful check does not reserve capacity for a later command.
+Use the shadow path for offline tests.
+
 To prove the repo-local shadow path is safe without touching a live cluster:
 
 ```bash

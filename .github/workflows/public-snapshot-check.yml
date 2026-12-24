@@ -67,8 +67,10 @@ jobs:
         with:
           node-version: "22"
 
-      - name: R2 edge contract tests without cloud access
-        run: node --test ops/public-publisher/site/cloudflare-worker/tests/r2-worker.test.mjs
+      - name: R2 edge and observability tests without cloud access
+        run: |
+          node --test ops/public-publisher/site/cloudflare-worker/tests/r2-worker.test.mjs
+          node --test ops/public-publisher/site/tests/observability.test.mjs
 
   monitoring-v4-check:
     runs-on: ubuntu-24.04

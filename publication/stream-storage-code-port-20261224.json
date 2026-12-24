@@ -1,0 +1,226 @@
+{
+  "schema": "stream.public_port_record.v1",
+  "port_date_jst": "2026-12-24",
+  "prepared_at_jst": "2026-12-24T21:42:36+09:00",
+  "role": "code",
+  "scope": "Release admission, recovery image pins, signed storage facts, critical-only notifications, Grafana and the public observability section.",
+  "base_public_commit": "dd88d3f6eedc743fba4378e7fc3ad16a984a7dde",
+  "reconciliation_id": "stream-storage-20261224",
+  "companion_record": "publication/stream-storage-docs-20261224.json",
+  "preparation": {
+    "deployment_performed": false,
+    "notification_sent": false,
+    "production_runtime_changed": false,
+    "git_publication": "Git history and the workflow for the pushed commit establish publication separately."
+  },
+  "boundaries": [
+    "Production target, signing material, accounts, notification destinations, live JSON, raw logs and deployment registries excluded.",
+    "This source revision is distinct from the operated releases. Hardware separation is still pending."
+  ],
+  "files": [
+    {
+      "path": ".dockerignore",
+      "before_public_sha256": "202e2537dd0584bfc9c3629590f9c227fb19ae9aed799006b174b30d1a5c0916",
+      "source_sha256": null,
+      "public_sha256": "0e3088591360a0066f4d820aae6ccd0e919cfed313bc573b65b341c18b2a21cd",
+      "adaptation": "Exclude the local target from Git and build contexts."
+    },
+    {
+      "path": ".github/workflows/public-snapshot-check.yml",
+      "before_public_sha256": "03d1152eb7302fb51b783d47b9f9eed8ead8c9af43d43e4811efd8a12156a7bf",
+      "source_sha256": null,
+      "public_sha256": "fe667d2e398ff8cd435c6b8341266daaae6c4cd42d3357616291a7e75ceb500a",
+      "adaptation": "Run the observability interface tests in the existing snapshot workflow."
+    },
+    {
+      "path": ".gitignore",
+      "before_public_sha256": "3ea048b40dab6e01d79e4f5a2d7d804e16592edbbf4d9745b64a48e96609ecb4",
+      "source_sha256": null,
+      "public_sha256": "e236b9b2bfe28407c5b87b9abe573b61f89142aaa1660db73d2bc32288477672",
+      "adaptation": "Exclude the local target from Git and build contexts."
+    },
+    {
+      "path": "monitoring-v4/deploy/grafana/stream-v3-dell-storage.json",
+      "before_public_sha256": null,
+      "source_sha256": "55bd48ec3d4fb5b8e190f918b88f343b0219fb14eb2e49dc6eba2ecb60d12ac4",
+      "public_sha256": "abac509656f145ad37b49e3be1a04f9c3d84fff92cb7a8342dc3bb4005df8c22",
+      "adaptation": "English labels and offline validation inputs."
+    },
+    {
+      "path": "monitoring-v4/deploy/prometheus/dell_storage.rules.yml",
+      "before_public_sha256": null,
+      "source_sha256": "dc115628f40eda2203ef6f6741eb994cee47e5e781b1c80f1f5b0cdfb97eabbe",
+      "public_sha256": "abe9400ff903ca1c0b4f25c38f3ef688ba19d7717278c238be75914f918662de",
+      "adaptation": "English labels and offline validation inputs."
+    },
+    {
+      "path": "monitoring-v4/deploy/prometheus/dell_storage.scrape.yml",
+      "before_public_sha256": null,
+      "source_sha256": "cdcd6512300378ef88f1ff4ae6d885fc3272c0066f4d50dcfba1d9b793a6b7c6",
+      "public_sha256": "cdcd6512300378ef88f1ff4ae6d885fc3272c0066f4d50dcfba1d9b793a6b7c6",
+      "adaptation": "Copied unchanged after checking the public boundary."
+    },
+    {
+      "path": "monitoring-v4/deploy/systemd/stream-v4-dell-storage.service.in",
+      "before_public_sha256": null,
+      "source_sha256": "e57e08458a151cc90137ea556ad61a9d5489c6967815f1fb2d40316aac9795a3",
+      "public_sha256": "0b1098907a0e150e9292bd2215f6d5aaa11f99f15c4f2052dd0d1670d1af9259",
+      "adaptation": "Service template with installation-specific bindings supplied externally."
+    },
+    {
+      "path": "monitoring-v4/pyproject.toml",
+      "before_public_sha256": "3505908dfb73a9cd26ff78cc86a8a18b9f796c7e98d6b3c6909be4c710efc89e",
+      "source_sha256": null,
+      "public_sha256": "cb7a3cbec0a94fe6240aff8894c8c80ea037b44b3764f3b69226de6d696407e7",
+      "adaptation": "Include the signed receiver dependency in the monitoring environment."
+    },
+    {
+      "path": "monitoring-v4/src/stream_monitoring_v4/compatibility/dell_storage.py",
+      "before_public_sha256": null,
+      "source_sha256": "674adf7f1d5b596fba41ffcbde3dfe58bd0d9e5dc49f477acc988882402f148f",
+      "public_sha256": "501c6160a5c6c52b75ff85193d740a5cb045ab7e3350017e56da9ff02a3327a7",
+      "adaptation": "English messages, synthetic bindings and local SSH alias."
+    },
+    {
+      "path": "monitoring-v4/src/stream_monitoring_v4/compatibility/twitch_alert_notify.py",
+      "before_public_sha256": "d4ad2c85e02bf48a927baae158ffc8c7f2b954e17a29d558f197cd493ad7df9d",
+      "source_sha256": "f7b2cfec5d8e175fb3a9da085841d5bd5ff08dfd56fbc80c510bfb86494e9531",
+      "public_sha256": "35cca3f6b22c7edd1f9d3b38c90053695f16cdfa2432be75864934c7a088c6cd",
+      "adaptation": "Storage additions only. Existing public routes and unrelated alerts retained."
+    },
+    {
+      "path": "monitoring-v4/tests/dell_storage.test.yml",
+      "before_public_sha256": null,
+      "source_sha256": "54725b48e8f68087bc807792b983e79ff41af4af9ffca9cba595c0b699efc5fd",
+      "public_sha256": "b0c803afd9119418935f4ab1a9d7b1298dbcf8478f1e4e7147cbad100df6d6cb",
+      "adaptation": "English labels and offline validation inputs."
+    },
+    {
+      "path": "monitoring-v4/tests/test_dell_storage.py",
+      "before_public_sha256": null,
+      "source_sha256": "f72113951f32e57245567b5deda6faca992f80d24098048878d1a765d2e17238",
+      "public_sha256": "a5fefc953e2bae80f2e6ba7fd19c0acb77b0102015b6b2f5a36e7574df2631a6",
+      "adaptation": "English messages, synthetic bindings and local SSH alias."
+    },
+    {
+      "path": "ops/public-publisher/site/public/assets/ops-20261020.css",
+      "before_public_sha256": "efaf308aa4516530ab6eb552fb8a84a12866bd883eabb8bab3d2061e19905302",
+      "source_sha256": "bb83498c54879f418817bb06d13ca628e8c120a6d2b5ae10e1852e1d20f05029",
+      "public_sha256": "bb83498c54879f418817bb06d13ca628e8c120a6d2b5ae10e1852e1d20f05029",
+      "adaptation": "Copied unchanged after checking the public boundary."
+    },
+    {
+      "path": "ops/public-publisher/site/public/assets/ops-20261027-notices.js",
+      "before_public_sha256": "ea2f3ac35aa1d61f00422a84e46a7c4802d1ca79c8be818be379e2288c4bbe1a",
+      "source_sha256": "878219ab035032686f793b5147cc7bf02b986c537b305a989a14f874925f8f7a",
+      "public_sha256": "b5d5da8339d0034f513ba5c4977f1eda004bd28454b0b1871876e274b37a4ee4",
+      "adaptation": "Selected observability changes on the current public baseline."
+    },
+    {
+      "path": "ops/public-publisher/site/public/index.html",
+      "before_public_sha256": "b9eaa6cfd21061dd485382259ea0c62164a41fb10c24002d21871a35e6a18446",
+      "source_sha256": "2ec385d9f9522ef558ff4eeb47aa606244ddeb0a9faf201a3f30e54fa4dd9841",
+      "public_sha256": "4cf7b8389608e769e091ee0ba04d210769a883a40e2ecbf7d3ffe2275d8c89c6",
+      "adaptation": "Selected observability changes on the current public baseline."
+    },
+    {
+      "path": "ops/public-publisher/site/tests/observability.test.mjs",
+      "before_public_sha256": null,
+      "source_sha256": "f778b3272bc161cd10b48cbf97169305d7cb31519777be00adcd4efe69fdcb59",
+      "public_sha256": "f778b3272bc161cd10b48cbf97169305d7cb31519777be00adcd4efe69fdcb59",
+      "adaptation": "Copied unchanged after checking the public boundary."
+    },
+    {
+      "path": "ops/scripts/stage_shared_release.py",
+      "before_public_sha256": null,
+      "source_sha256": "cbe7b3562786ea89124d80e359d6206d65e714a13cae9548b5cc4ebbf3ea8282",
+      "public_sha256": "ec9d758096db1c383cccf180f6e389a1614fad332806ca751560b61e28167b98",
+      "adaptation": "Shared-volume staging example with caller-supplied directories and no production selection or account settings."
+    },
+    {
+      "path": "ops/scripts/stream_v3_public_projection.py",
+      "before_public_sha256": "cf54ee201831f112d11689d1d9341384e4892761a87cd8c5509ea6055a303433",
+      "source_sha256": "c2d45eb7d3c1222b45f89c3d920103fd37f8dec59b1bcc6bf3d7c4ac41d64808",
+      "public_sha256": "24e29227351e90901be287fdf7f68b62c50a32b02ec01f834e8c1aa9446b49ca",
+      "adaptation": "Selected observability changes on the current public baseline."
+    },
+    {
+      "path": "ops/scripts/stream_v3_recovery_images.py",
+      "before_public_sha256": null,
+      "source_sha256": "89c4a9bec3d9fe5daa90c3ef1728b4c4d2cb45a75b5ee8f5475e30c6d8c97114",
+      "public_sha256": "f8f57367e3fdd17774cb84d04b4f7fad2acbb0d99b82a43ab0be21467c12e9af",
+      "adaptation": "Port only the selected implementation and offline coverage."
+    },
+    {
+      "path": "ops/scripts/stream_v3_storage.py",
+      "before_public_sha256": null,
+      "source_sha256": "29cad98fe541b2a36a02e6ee1f71e9b546d3c81deb781fc77247b02e8a9d9a8e",
+      "public_sha256": "6ec5081b650488c892318efbbee19cd1199492bd5e2b5df9463a928c0ed28feb",
+      "adaptation": "Port only the selected implementation and offline coverage."
+    },
+    {
+      "path": "ops/scripts/stream_v3_storage_guard.py",
+      "before_public_sha256": null,
+      "source_sha256": "5e41fec25ddf532ca2962d4927827ee2645c2c6e78e51f93fa61db8dd8a3325b",
+      "public_sha256": "4e4a77ebb9b236bcced336f6a1fec22f615baa236872fe92dd965b6c9d80b41c",
+      "adaptation": "Port only the selected implementation and offline coverage."
+    },
+    {
+      "path": "ops/scripts/v3_k3s_preflight.py",
+      "before_public_sha256": "50083e8eaa98ad118bb54f59e96a8e3726210b3d0b9d4d696c2d3a85eea3269a",
+      "source_sha256": "b557e354327afac78ff746f3c2f5c6947c5d2923b43ef385b40cf8bb8b258d83",
+      "public_sha256": "c0424e0ef0109919db6ba0fc67d072f822e0c8271df4bf1ffed71f8c7c5cf622",
+      "adaptation": "Port only the selected implementation and offline coverage."
+    },
+    {
+      "path": "ops/systemd/stream-v3-storage.service.in",
+      "before_public_sha256": null,
+      "source_sha256": "cb4d4f225ce65d8b2d97c1dccc1772d3d357cd6bfd2f220b7397d568f42c7368",
+      "public_sha256": "cb4d4f225ce65d8b2d97c1dccc1772d3d357cd6bfd2f220b7397d568f42c7368",
+      "adaptation": "Copied unchanged after checking the public boundary."
+    },
+    {
+      "path": "tests/test_public_map_collector.py",
+      "before_public_sha256": "a984504acbdc180b12b9743ae761913211b3ebaaf708a6b65292d4e49ae120ec",
+      "source_sha256": "14fcb4e2964f31cada04af50fa37dd4664ad7b43d9bdec2d91aa3d47d33e6d3a",
+      "public_sha256": "c4eabc58d0b24ab5705a32a8a82f40176724e1ae93e5f0fa9e21fa6ed3f72d56",
+      "adaptation": "Retain the public check count while testing that storage stays outside the summary."
+    },
+    {
+      "path": "tests/test_public_observability.py",
+      "before_public_sha256": null,
+      "source_sha256": "7b3e46250f1cec20aa39327402dafc66e72440699624101e633670e2f9e11387",
+      "public_sha256": "ebccfe7a53bf3b32066664eb61b14b1e94ec4d2465450f2f5ef59ab033a9b4ec",
+      "adaptation": "Projection tests plus a local bundle and publisher compatibility check."
+    },
+    {
+      "path": "tests/test_stage_shared_release.py",
+      "before_public_sha256": null,
+      "source_sha256": "466ddd0a655194ebd8244e2701c9df0d3b8698dbafa24077fd7542b037823224",
+      "public_sha256": "42c8f873bf6bc5b7b8af9f645f3c0bf5b26202769d2c3d484e722ee314347e1c",
+      "adaptation": "Shared-volume staging example with caller-supplied directories and no production selection or account settings."
+    },
+    {
+      "path": "tests/test_stream_v3_storage.py",
+      "before_public_sha256": null,
+      "source_sha256": "f001b7cf7ed2d614e31246786a3ebf1ea25735dec12bf1de441d875312043820",
+      "public_sha256": "e4a6e167ade9e9570edf59235d36cb989421ea8a98037f2c642761e2c6778a4d",
+      "adaptation": "Synthetic node and image target generated inside the test, with a separate socket for admission tests."
+    }
+  ],
+  "source_includes_uncommitted_candidates": true,
+  "source_commit_alone_identifies_candidate": false,
+  "source_identity": "The per-file digests identify selected inputs. Null indicates a public-only edit.",
+  "offline_verification": "docs/v3/stream-storage.md#offline-verification",
+  "local_verification": {
+    "scope": "Offline checks for the selected public changes. No deployment or external notification.",
+    "stream_focused_tests_passed": 91,
+    "monitoring_suite_passed": 636,
+    "monitoring_suite_skipped": "Six integration tests require a disposable PostgreSQL database.",
+    "node_interface_and_worker_tests_passed": 32,
+    "browser_scenarios": "18 views at widths from 320 to 1440 pixels covering normal, caution, critical, old and missing observations.",
+    "prometheus": "Nine rules checked with promtool. An isolated Prometheus 3.5.0 instance accepted all 25 dashboard queries and evaluated signed synthetic inputs at the configured cadence.",
+    "local_notification_receiver": "Zero warning messages, three critical openings, no repeats or false resolutions during a gap, then three resolutions after two distinct readings.",
+    "limits": "No production image GC, reboot, backup start, host-loss exercise or viewer reception check was performed during this port."
+  }
+}

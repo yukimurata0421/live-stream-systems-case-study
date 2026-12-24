@@ -20,6 +20,7 @@ that historical result. Component documentation is linked separately below.
 
 These pages own present rules. A dated exercise inside one is evidence for its named revision only.
 
+- `v3/stream-storage.md` — [capacity admission, recovery images, backup readiness and pending hardware separation](v3/stream-storage.md).
 - `v3/fallback-decision-contract.md`: [when the direct YouTube backup starts and stops: evidence, decision table, timers, tradeoffs and evidence status](v3/fallback-decision-contract.md).
 - `v3/route-causality.md`: [durable cause identity and arena's secondary-recovery veto](v3/route-causality.md).
 - `v3/ffmpeg-fifo-recovery.md`: [why output reconnection was chosen over ride-through or process restart, bounded FIFO recovery and process/connection generations](v3/ffmpeg-fifo-recovery.md).
@@ -138,6 +139,8 @@ These describe proposed work or explicitly limited local checks.
 - `v3/failure-injection-and-chaos-draft.md`: [failure-injection plan, draft](v3/failure-injection-and-chaos-draft.md).
 
 ## Publication Records
+
+- [Storage and observability code port](../publication/stream-storage-code-port-20261224.json) and [documentation record](../publication/stream-storage-docs-20261224.json) cover the December 23 incident and December 24 controls.
 
 - [CRA FIFO connection grace](../recovery-control/docs/fifo-connection-grace.md): connection-change resets, dispatch guards and dated validation.
 - [CRA FIFO grace port manifest](../publication/cra-fifo-grace-port-20261113.json): source digests and public validation.

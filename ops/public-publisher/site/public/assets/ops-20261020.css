@@ -88,7 +88,7 @@ section { margin-top: 32px; }
 /* now */
 .now-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .tile { background: var(--raised); border: 1px solid var(--ring); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
-.tile header { display: flex; align-items: center; gap: 8px; }
+.tile header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tile header h3 { flex: 1; }
 .dot { width: 10px; height: 10px; border-radius: 50%; }
 .dot-youtube { background: var(--youtube); } .dot-twitch { background: var(--twitch); } .dot-route { background: var(--series); }
@@ -104,6 +104,26 @@ section { margin-top: 32px; }
 .badge[data-state="warning"]::before { background: var(--warning); }
 .badge[data-state="serious"]::before { background: var(--serious); }
 .badge[data-state="critical"]::before { background: var(--critical); }
+
+/* Recovery observations are independent of the live delivery verdict. */
+#observability { scroll-margin-top: 18px; }
+#observedTime { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.recovery-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--raised); border: 1px solid var(--ring); border-radius: 14px;
+}
+.recovery-grid article { padding: 17px 20px; }
+.recovery-grid article + article { border-left: 1px solid var(--grid); }
+.recovery-grid header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 8px; }
+.recovery-grid .tile-value { margin: 9px 0 4px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.recovery-grid .badge[data-state="idle"]::before { background: var(--series); }
+.recovery-note { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.45; }
+@media (max-width: 840px) {
+  .recovery-grid { grid-template-columns: minmax(0, 1fr); }
+  .recovery-grid article { padding: 14px 16px; }
+  .recovery-grid article + article { border-left: 0; border-top: 1px solid var(--grid); }
+  .recovery-grid .tile-value { font-size: 22px; margin: 5px 0 2px; }
+}
 
 .path-figure { margin: 14px 0 0; background: var(--raised); border: 1px solid var(--ring); border-radius: 14px; padding: 12px 14px; }
 .path-figure svg { width: 100%; max-width: 760px; height: auto; display: block; margin: 0 auto; }
@@ -171,7 +191,7 @@ section { margin-top: 32px; }
 .state.serious::before { background: var(--serious); } .state.critical::before { background: var(--critical); }
 
 /* incidents */
-.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px; }
 .panel { background: var(--raised); border: 1px solid var(--ring); border-radius: 14px; padding: 16px 18px; }
 .panel h3 { margin-bottom: 10px; }
 .incident-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }

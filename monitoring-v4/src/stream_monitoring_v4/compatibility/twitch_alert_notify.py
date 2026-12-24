@@ -2,10 +2,12 @@
 
 Prometheus already evaluates the Twitch alert rules, but no Alertmanager or other consumer delivers them.
 This loop reads firing alerts from the local Prometheus API, sends one message when an alert starts, repeats
-while it stays firing, and sends one message when it resolves. It never changes delivery or recovery state.
+while it stays firing, and sends one message when it resolves. Storage alerts only announce
+a critical transition and its verified resolution. The router never changes stream or recovery state.
 """
 from __future__ import annotations
 
+from http.client import HTTPException
 import argparse
 import json
 import os
@@ -68,6 +70,27 @@ NATIVE_OWNERS={
  'StreamV3ViewerSyntheticSampleMissingOrStale':('viewer:',),'StreamV3ViewerSyntheticProbeFailed':('viewer:',),
  'StreamV3ViewerSyntheticVisualFailure':('viewer:',),
 }
+STORAGE_ALERTS = {
+    'StreamV3DellStoragePressure': 'pressure_level',
+    'StreamV3DellRecoveryImagesUnsafe': 'images_level',
+    'StreamV3DellBackupNotReady': 'backup_state',
+}
+STORAGE_RESOLVED = {
+    'StreamV3DellStoragePressure': 'Stream disk pressure is below the critical threshold.',
+    'StreamV3DellRecoveryImagesUnsafe': 'Workload and image identities match again.',
+    'StreamV3DellBackupNotReady': 'The requested backup replicas are Ready.',
+}
+ALERTS.update({
+    'StreamV3DellStoragePressure': (
+        'Critical stream disk pressure',
+        'Pause staging. Check available bytes, free inodes and the node disk pressure condition.'),
+    'StreamV3DellRecoveryImagesUnsafe': (
+        'A recovery image or workload is missing or has changed',
+        'Verify the primary and backup references and image sources before a restart.'),
+    'StreamV3DellBackupNotReady': (
+        'The YouTube backup is still waiting to start',
+        'Too few replicas have been Ready for 90 seconds. Check space, scheduling constraints and images.'),
+})
 PATH_ALERTS = {'TwitchRelayNotProgressing', 'TwitchUnexpectedOffline'}
 SLI_TITLES = {
     'api_measurement': ('Twitch API observation success is below target', 'Successful observations are measured against all expected minute slots, including failed API probes and missing collection minutes. Check LIVE and transport progress for delivery state.'),
@@ -134,7 +157,28 @@ def context_text(value, now):
     return f'OCI relay: {relay} / Input: {incoming} / Twitch output: {outgoing} / API: {api}'
 
 
-def _plan(alerts: list[dict], state: dict, now: float, *, repeat_sec: int, delivery=None, slo_repeat_sec: int = 86400, native_active=None, reading=None):
+def storage_notice(name, observation):
+    title, detail = ALERTS[name]
+    if name == 'StreamV3DellStoragePressure' and observation:
+        detail += (f'\nDisk headroom {observation["headroom_bytes"]/1e9:+.2f} GB, '
+                   f'free inodes {observation["free_inode_ratio"]:.1%}.')
+    return title, detail + '\nSee the Stream v3 · Dell storage dashboard in Grafana.'
+
+
+def storage_restored(name, prev, observation, now):
+    if not observation:
+        return None
+    level = observation[STORAGE_ALERTS[name]]
+    if name == 'StreamV3DellBackupNotReady':
+        if level not in (0, 2):
+            return None
+    elif level not in (0, 1):
+        return None
+    at = observation['sample_at']
+    return at if prev['since'] < at <= now and now - at <= 120 else None
+
+
+def _plan(alerts: list[dict], state: dict, now: float, *, repeat_sec: int, delivery=None, slo_repeat_sec: int = 86400, native_active=None, reading=None, storage=None):
     """Plan channel-bound messages; retain open episodes until recovery is observed."""
     messages, current = [], {}
     context = context_text(delivery, now)
@@ -147,6 +191,12 @@ def _plan(alerts: list[dict], state: dict, now: float, *, repeat_sec: int, deliv
             continue
         if not name or name=='StreamV3NotifyActiveIncident' or alert.get('state') != 'firing':
             continue
+        # Legacy warnings, gaps and unknown rules from this component never escalate.
+        labels = alert.get('labels') or {}
+        if (name == 'StreamV3DellStorageObservationUnavailable'
+                or labels.get('component') == 'dell-storage' and name not in STORAGE_ALERTS
+                or name in STORAGE_ALERTS and labels.get('severity') != 'critical'):
+            continue
         k = key(alert)
         try:
             since = datetime.fromisoformat(str(alert.get('activeAt')).replace('Z', '+00:00')).timestamp()
@@ -154,7 +204,6 @@ def _plan(alerts: list[dict], state: dict, now: float, *, repeat_sec: int, deliv
             since = now
         if since>now:since=now
         prev = state.get(k)
-        labels = alert.get('labels') or {}
         if name in NATIVE_OWNERS and native_active is not None and any(
             any(ident.startswith(prefix) for prefix in NATIVE_OWNERS[name])
             and (row.get('slack_first_notified_ts') or row.get('discord_first_notified_ts'))
@@ -164,6 +213,8 @@ def _plan(alerts: list[dict], state: dict, now: float, *, repeat_sec: int, deliv
         if name=='StreamV3SubsystemsUnhealthy' and now-since<300:continue
         if name in {'StreamV3YouTubeWatchdogUnhealthy','StreamV3HealthPassMissingOrFalse'} and now-since<600:continue
         title,meaning=alert_copy(name,labels) if name in ALERTS else ('Monitoring alert: '+name,'Prometheus detected a sustained abnormal condition.')
+        if name in STORAGE_ALERTS:
+            title, meaning = storage_notice(name, storage)
         mono_origin = reading.mono if reading is not None else None
         if reading is not None and prev and prev.get('notification_boot') == reading.boot:
             mono_origin = prev.get('notification_since_mono', reading.mono)
@@ -177,16 +228,16 @@ def _plan(alerts: list[dict], state: dict, now: float, *, repeat_sec: int, deliv
         detail = f"（{labels['sli']}）" if labels.get('sli') else ''
         historical_slo = name == 'StreamV4TwitchSloBreached'
         # Compare semantic states, not changing counters, timestamps or SLI values.
-        status = {'severity':labels.get('severity','warning')} if historical_slo else None
+        status = {'severity':labels.get('severity','warning')} if historical_slo or name in STORAGE_ALERTS else None
         # Older state files acquire a baseline without replaying an acknowledged alert.
         changed = prev is not None and status is not None and {k:v for k,v in prev.get('notification_status',status).items() if k=='severity'} != status
         reminder_sec = slo_repeat_sec if historical_slo else min(repeat_sec,1800) if channel=='slack' else repeat_sec
         if prev is None or (channel == 'slack' and prev.get('preferred_channel',prev.get('channel','discord')) != 'slack'):
             enqueue(k, channel, f'{icon} {title}{detail}\n{meaning}\nStarted: {jst(since)}')
             current[k] = {'since': prev['since'] if prev else since, 'last_sent': now, 'name': name, 'title': title, 'channel':channel}
-        elif changed or ((reading.mono-prev.get('notification_last_sent_mono',reading.mono))
+        elif name not in STORAGE_ALERTS and (changed or ((reading.mono-prev.get('notification_last_sent_mono',reading.mono))
                         if reading is not None and prev.get('notification_boot')==reading.boot else
-                        0 if reading is not None else now-prev['last_sent']) >= reminder_sec:
+                        0 if reading is not None else now-prev['last_sent']) >= reminder_sec):
             prefix = 'State changed' if changed else 'Still firing'
             enqueue(k, channel, f'{icon} {prefix}: {title}{detail}\n{meaning}\nElapsed: {duration(now - prev["since"])}')
             current[k] = {**prev, 'last_sent': now, 'title': title, 'channel':channel}
@@ -200,11 +251,28 @@ def _plan(alerts: list[dict], state: dict, now: float, *, repeat_sec: int, deliv
             current[k].update(notification_boot=reading.boot,notification_since_mono=mono_origin,
                               notification_last_sent_mono=last_mono)
         current[k].pop('recovery_candidate_at', None)
+        current[k].pop('storage_recovery_state', None)
         if status is not None:
             current[k]['notification_status'] = status
     for k, prev in state.items():
         if k not in current:
             name = prev.get('name')
+            if name == 'StreamV3DellStorageObservationUnavailable' or (
+                    name in STORAGE_ALERTS and (prev.get('notification_status') or {}).get('severity') != 'critical'):
+                continue
+            if name in STORAGE_ALERTS:
+                at = storage_restored(name, prev, storage, now)
+                candidate = prev.get('recovery_candidate_at')
+                ready = storage['backup_state'] if storage and name == 'StreamV3DellBackupNotReady' else None
+                if (at is None or candidate is None or not 20 <= at - candidate <= 120
+                        or ready != prev.get('storage_recovery_state')):
+                    current[k] = {**prev, 'recovery_candidate_at': at, 'storage_recovery_state': ready}
+                    continue
+                summary = ('The start request ended. Backup startup is unconfirmed.'
+                           if ready == 0 else STORAGE_RESOLVED[name])
+                enqueue(k, prev.get('channel', 'discord'),
+                        f'✅ Resolved after two distinct samples. {summary}\nVerify media reception separately.')
+                continue
             if name=='StreamV4TwitchSloBreached':
                 candidate=prev.get('recovery_candidate_at')
                 if candidate is None or now-candidate<300:
@@ -248,17 +316,17 @@ def _plan(alerts: list[dict], state: dict, now: float, *, repeat_sec: int, deliv
 
 
 def plan(alerts, state, now, *, repeat_sec, delivery=None, slo_repeat_sec=86400,
-         native_active=None, observation_evidence=None, reading=None):
+         native_active=None, observation_evidence=None, reading=None, storage=None):
     if observation_evidence is None:
         return _plan(alerts, state, now, repeat_sec=repeat_sec, delivery=delivery,
-                     slo_repeat_sec=slo_repeat_sec, native_active=native_active)
+                     slo_repeat_sec=slo_repeat_sec, native_active=native_active, storage=storage)
     reading = notification_observation.timing.capture() if reading is None else reading
     if hasattr(observation_evidence, 'at'):
         observation_evidence=observation_evidence.at(reading)
     allowed, previous, held = notification_observation.gate(alerts, state, now=reading,
         evidence=observation_evidence, alert_key=key)
     messages, current = _plan(allowed, previous, now, repeat_sec=repeat_sec, delivery=delivery,
-                            slo_repeat_sec=slo_repeat_sec, native_active=native_active, reading=reading)
+                            slo_repeat_sec=slo_repeat_sec, native_active=native_active, reading=reading, storage=storage)
     current = notification_observation.decorate(current, held, observation_evidence, now=reading)
     for notice in notification_observation.loss_messages(current, state, now=reading):
         existing = next((m for m in messages if m['key'] == notice['key']), None)
@@ -277,6 +345,36 @@ def decide(alerts, state, now, *, repeat_sec, delivery=None, slo_repeat_sec=8640
 def fetch_alerts() -> list[dict]:
     with urllib.request.urlopen(PROMETHEUS, timeout=5) as response:
         return json.load(response)['data']['alerts']
+
+
+def fetch_storage(now):
+    """Read recent recording rules. A missing alert alone cannot prove recovery."""
+    from math import isfinite
+    from urllib.parse import urlencode
+    query = '{__name__=~"stream_v3:dell_storage_.*"}'
+    url = PROMETHEUS.removesuffix('/alerts') + '/query?' + urlencode({'query': query})
+    try:
+        with urllib.request.urlopen(url, timeout=2) as response:
+            raw = response.read(16385)
+        if len(raw) > 16384:
+            return None
+        doc = json.loads(raw)
+        if doc['status'] != 'success' or doc['data']['resultType'] != 'vector':
+            return None
+        values = {}
+        for row in doc['data']['result']:
+            name = row['metric']['__name__'].removeprefix('stream_v3:dell_storage_')
+            if name in values:
+                return None
+            values[name] = float(row['value'][1])
+        if (not all(isfinite(v) for v in values.values()) or not 0 <= now - values['sample_at'] <= 120
+                or not 0 <= values['free_inode_ratio'] <= 1 or 'headroom_bytes' not in values
+                or values['backup_state'] not in (0, 1, 2, 3)
+                or any(values[k] not in (0, 1, 2) for k in ('pressure_level', 'images_level'))):
+            return None
+        return values
+    except (OSError, ValueError, KeyError, IndexError, TypeError, AttributeError, OverflowError, HTTPException):
+        return None
 
 
 def fetch_delivery():
@@ -383,11 +481,12 @@ def main() -> int:
             observations = notification_observation.read(args.observation_root, names, now=reading)
             delivery=fetch_delivery()
             native_active=fetch_native_active()
+            storage = fetch_storage(now) if names & STORAGE_ALERTS.keys() else None
             reading = notification_observation.timing.capture()
             now=reading.wall
             messages,next_state=plan(alerts+health,state,now,repeat_sec=args.repeat_sec,
                 slo_repeat_sec=args.slo_repeat_sec,delivery=delivery,native_active=native_active,
-                observation_evidence=observations, reading=reading)
+                observation_evidence=observations, reading=reading, storage=storage)
         else:
             own={k:v for k,v in state.items() if v.get('name')=='NotificationHealthWatchdogUnavailable'}
             messages,next_health=plan(health,own,now,repeat_sec=1800)

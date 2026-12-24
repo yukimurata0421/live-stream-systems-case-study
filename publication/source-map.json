@@ -21,7 +21,7 @@
       "decision": "public-source-check-in-existing-CI",
       "before_sha256": "8cd9b2b664147a634dc5e11620f7dfebedcbbfd62722dbbe96125b0e064c549a",
       "source_sha256": null,
-      "public_sha256": "03d1152eb7302fb51b783d47b9f9eed8ead8c9af43d43e4811efd8a12156a7bf",
+      "public_sha256": "fe667d2e398ff8cd435c6b8341266daaae6c4cd42d3357616291a7e75ceb500a",
       "prior_public_sha256": "537d020e0ed25450241bc2833dbcad0a26a4fe384e79cfd7423885de7ff96ead",
       "localization": "English prose; control structures and machine identifiers preserved.",
       "layout_update": "Current CRA and Stream support separation, 2026-10-26",
@@ -29,15 +29,17 @@
       "notification_consistency_record": "publication/recovery-notification-consistency-20261102.json",
       "before_r2_transport_port_sha256": "ec2886d1b37a6ebb24e61db53cebfb72f91c57c86f9d1e7c7c7c9a4457a455ab",
       "r2_transport_source_sha256": null,
-      "r2_transport_port": "publication/r2-publication-transport-port-20261103.json"
+      "r2_transport_port": "publication/r2-publication-transport-port-20261103.json",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": "03d1152eb7302fb51b783d47b9f9eed8ead8c9af43d43e4811efd8a12156a7bf"
     },
     {
       "path": "README.md",
       "source_role": "optional-receiver-source-or-public-documentation",
       "decision": "Optional Airspy reception guard; preserve the durable one-extra-attempt cap, remove personal configuration writers and keep raw evidence private.",
       "before_sha256": "d2268fba12ef09d57e492f92569838989f651d84fc89d8e3d4d242420cac01ba",
-      "source_sha256": "e8ad53fd1e34398253c585162a2f6dcda8703eb93cedf9ff68ecc85ed37db47f",
-      "public_sha256": "aff718ff10596434cc62d862ef45d7e868001a92ca5e94f32ec6d62a6ec5eb5d",
+      "source_sha256": null,
+      "public_sha256": "32f7c8897eedaf52845400e5a51dc732b9a2b3332cdd10a6b705659ac6e0f4c9",
       "port_date_jst": "2026-10-30",
       "pre_documentation_restructure_sha256": "00b596e75b50eaedbd3bed4ebc79e71d882e7049e72516aec95dfc0860ed015e",
       "documentation_restructure": "2026-10-20 reader-structure revision; see publication/docs-restructure-20261020.json.",
@@ -77,7 +79,10 @@
       "before_cra_observability_20261113_sha256": "1b61116a0854b561c735266622164b279436815f815607133131772b8c44fb21",
       "cra_observability_port": "publication/cra-observability-port-20261113.json",
       "before_documentation_review_clarification_sha256": "1b61116a0854b561c735266622164b279436815f815607133131772b8c44fb21",
-      "documentation_review_clarification": "2026-11-04"
+      "documentation_review_clarification": "2026-11-04",
+      "pre_storage_source_sha256": "e8ad53fd1e34398253c585162a2f6dcda8703eb93cedf9ff68ecc85ed37db47f",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": "aff718ff10596434cc62d862ef45d7e868001a92ca5e94f32ec6d62a6ec5eb5d"
     },
     {
       "path": "configs/auto_dj_classification_overrides.json",
@@ -163,8 +168,10 @@
       "decision": "explain the placeholder paths",
       "before_sha256": "bf337f8293ed36e25cff2e66c53e9b45b76e37ea42af834d12cd7bc8ec33375c",
       "source_sha256": null,
-      "public_sha256": "aba5f5dda0249e60b1cd23811943db680dd3e47e30a8137bf0508291b9f6113a",
-      "port_date_jst": "2026-10-22"
+      "public_sha256": "37334e612bff75be1984e578460323716275d4224d047bb725701c10d2402b29",
+      "port_date_jst": "2026-10-22",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": "aba5f5dda0249e60b1cd23811943db680dd3e47e30a8137bf0508291b9f6113a"
     },
     {
       "path": "deploy/k3s/base/configmap-shadow.yaml",
@@ -253,7 +260,7 @@
       "decision": "Selected maintenance notification behavior; preserve public localization, generic delivery-host binding and existing formal SLI semantics.",
       "before_sha256": "9f7605e83cdf9ec60df73ebe3f2472cca9292c4e06ec6768621ce53026c0b82c",
       "source_sha256": null,
-      "public_sha256": "8069d52ff1b37bfd9fc95a5cffbe06a003440787cd0df8e67a063881a5d208e1",
+      "public_sha256": "a139e5978846412c44d3ab19620d7b161405ca0703ff702d73bba486c7d1f149",
       "prior_public_sha256": "e71784d110b08225a9a320ecb03f999b60fa7f23b2503f2e6a3f80448620c9ed",
       "localization": "English prose; control structures and machine identifiers preserved.",
       "pre_graph_display_sha256": "6a87a495eb3698b1a49e053ffcc109b28d94a59e9dd29cb3399a62279e196d3d",
@@ -334,7 +341,9 @@
       "cra_fifo_grace_port": "publication/cra-fifo-grace-port-20261113.json",
       "before_nvidia_smoke_port_sha256": "b859a02ff2926d34b1347710ec642781a6981b3babd511a05b470d90509d58d5",
       "nvidia_smoke_port": "publication/nvidia-smoke-port-20261106.json",
-      "nvidia_smoke_source_sha256": "82074416718e1cdcc2556b3e59dcb3e931b4c5a5d534cf37e93856afdfa640a7"
+      "nvidia_smoke_source_sha256": "82074416718e1cdcc2556b3e59dcb3e931b4c5a5d534cf37e93856afdfa640a7",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": "8069d52ff1b37bfd9fc95a5cffbe06a003440787cd0df8e67a063881a5d208e1"
     },
     {
       "path": "docs/README.md",
@@ -342,7 +351,7 @@
       "decision": "Selected FIFO recovery port; preserve public behavior, explicit observation injection, generic lab endpoints and English documentation.",
       "before_sha256": "0e2306b6149e8d3529e22ef67853b75aaf517b765a6ee4178f484e47d59e9a90",
       "source_sha256": null,
-      "public_sha256": "560e549a085886575e38cf3c29ae010f8596e45b61d10d9d761bfa94657856b8",
+      "public_sha256": "0a635a7cda935ea463b651eecc72cfe6a705409e26757cb1cbf7ebe5f962eeaa",
       "pre_hardware_selection_sha256": "e1fcb50d004b1acf7c7c79d457c62952161d199e9727f7619bb7fce5cd1ae260",
       "hardware_selection_change": "Link the dated hardware selection retrospective from existing reviewer and topology routes.",
       "pre_documentation_restructure_sha256": "3a14b689ef3c2c1307a39e2f2f40e6267e2bbc507ae430f846d373c2f667b197",
@@ -363,7 +372,9 @@
       "before_boottime_media_health_sha256": "64d12f218b0a8fdb31f7e8ed1ce1d651073d9d1c39e8e512c5579c29080f75bd",
       "boottime_media_health": "boottime-media-health-20261031",
       "before_documentation_design_sha256": "12467ef3c1ec74ee7e6603fbfdc91b037f16b0f363d7f2545035a2ff0aa26d7b",
-      "documentation_design_record": "publication/documentation-design-review-20261104.json"
+      "documentation_design_record": "publication/documentation-design-review-20261104.json",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": "560e549a085886575e38cf3c29ae010f8596e45b61d10d9d761bfa94657856b8"
     },
     {
       "path": "docs/architecture.md",
@@ -411,7 +422,7 @@
       "decision": "Selected maintenance notification behavior; preserve public localization, generic delivery-host binding and existing formal SLI semantics.",
       "before_sha256": "1beab3cd3e65147e0fa2d520275c2280dfa86884c6a345efefd32f2dc8469aed",
       "source_sha256": null,
-      "public_sha256": "e604a3bd01c3eca8220c70198ce124538a958d3e1becb88c7b7a2073497cddb3",
+      "public_sha256": "704085c1643677cb95d0063ac366c223899bf07e6ac97a40f6fab0796632ab49",
       "port_date_jst": "2026-11-02",
       "documentation_restructure": "New single page for volatile state.",
       "pre_twitch_observation_public_sha256": "040eac29174151f51e473f7f85e4aa23ff994be0079b3d4c011623b6ec7864ca",
@@ -488,7 +499,9 @@
       "before_cra_observability_20261113_sha256": "2e7d33b62f18704c2a34f2d3bd5358cb856ebacb6d22ce80fe851915d598d42f",
       "cra_observability_port": "publication/cra-observability-port-20261113.json",
       "before_cra_fifo_grace_20261113_sha256": "11f82a9c09568e15a5f4715b911e6de709cc2f9065328fcdb28bee2f503ff16c",
-      "cra_fifo_grace_port": "publication/cra-fifo-grace-port-20261113.json"
+      "cra_fifo_grace_port": "publication/cra-fifo-grace-port-20261113.json",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": "e604a3bd01c3eca8220c70198ce124538a958d3e1becb88c7b7a2073497cddb3"
     },
     {
       "path": "docs/design-decisions-for-review.md",
@@ -586,7 +599,7 @@
       "source_role": "public-documentation",
       "before_sha256": "66ab195158854e1ddbe4ba06dd63fce3442079021b33d759dc9e2f434ec93f2e",
       "pre_twitch_observation_public_sha256": "66ab195158854e1ddbe4ba06dd63fce3442079021b33d759dc9e2f434ec93f2e",
-      "public_sha256": "780f12590641484c2e11de38846deacc61e2a53d5e785eeabdb78e179cccb50c",
+      "public_sha256": "7ec348aff5909fa260c3fd01eaed6dd7988b7e3e7618d627ac0c4762dc2ddd2a",
       "source_sha256": null,
       "port_date_jst": "2026-10-21",
       "decision": "Twitch observation and OCI-aware notifications; public bindings and English text retained",
@@ -596,7 +609,9 @@
       "clock_documentation_review": "2026-10-22 observation-layer table, clock case study and current-status consolidation; no code or runtime change.",
       "port_record": "publication/youtube-timestamp-origin-docs-20261025.json",
       "before_publication_documentation_reconciliation_sha256": "80c751de3628fee3db8e70c7be71d923a5a23ee6c22819f827cfa3a4b35fad07",
-      "publication_documentation_reconciliation": "2026-11-04"
+      "publication_documentation_reconciliation": "2026-11-04",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": "780f12590641484c2e11de38846deacc61e2a53d5e785eeabdb78e179cccb50c"
     },
     {
       "path": "docs/operational-case-studies.md",
@@ -604,7 +619,7 @@
       "decision": "Selected FIFO recovery port; preserve public behavior, explicit observation injection, generic lab endpoints and English documentation.",
       "before_sha256": "75864230d4f06acb5fab0bb1948cd5a4fe0738fd35d3e44f59ef19b3ca759ca7",
       "source_sha256": null,
-      "public_sha256": "c95b2affabaca485544b9942336c5d7c2bd041d53824d5619ba9dbd52e8f3aef",
+      "public_sha256": "22e3559d747c08789b5a5c9a563711cd2cb663b3fcac79dd0a4335b1e863bdcb",
       "port_date_jst": "2026-10-24",
       "pre_documentation_restructure_sha256": "aab38a602e76fcc8440508d193a58ff41f5a54aec0b817a1e677d7d4e43ed9b5",
       "documentation_restructure": "2026-10-20 reader-structure revision; see publication/docs-restructure-20261020.json.",
@@ -617,7 +632,9 @@
       "before_fallback_docs_sha256": "eda0c7d64b767561bd2fb43739a3aa770a950dc09d08d4d0e6e84910024859ef",
       "fallback_docs_reconciliation": "fallback-docs-consolidation-20261031",
       "before_boottime_media_health_sha256": "f3a07b8850948c236d42d4bbc1ef7b9ebc6164b304d2341142d0ba19ab854f2d",
-      "boottime_media_health": "boottime-media-health-20261031"
+      "boottime_media_health": "boottime-media-health-20261031",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": "c95b2affabaca485544b9942336c5d7c2bd041d53824d5619ba9dbd52e8f3aef"
     },
     {
       "path": "docs/operational-scorecard.md",
@@ -832,11 +849,13 @@
       "source_role": "public-documentation",
       "before_sha256": "4897e5faaf1e246a93dcf6b9e68169a07838fade377acdba971b8416cd921f18",
       "source_sha256": null,
-      "public_sha256": "53d85f593f7addd255370c88bd0aa1bc492cbb2a3fad925fce5804f26681b855",
+      "public_sha256": "8b3cf44bf523ee86ecc7ac04776d2a4552f6f67eac7d9d3605ef276a036a9925",
       "decision": "Selected observability reconciliation; preserve English text, generic public bindings and existing ADS-B behavior.",
       "port_date_jst": "2026-10-23",
       "pre_documentation_structure_review_sha256": "6fc80bf5d6daf9cc28be61b518dfbf56ada7bca5f627aa6495aed7c96a0a77c1",
-      "documentation_structure_review": "2026-10-23: implementation/commit/deployment scopes, v7 transition scope, routing priority, quality comparison and runnable checks."
+      "documentation_structure_review": "2026-10-23: implementation/commit/deployment scopes, v7 transition scope, routing priority, quality comparison and runnable checks.",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": "53d85f593f7addd255370c88bd0aa1bc492cbb2a3fad925fce5804f26681b855"
     },
     {
       "path": "docs/v3/oci-backup-and-restore.md",
@@ -890,7 +909,7 @@
       "decision": "Pi publisher source reconciliation, portable paths, English source guide, and mock-based validation.",
       "before_sha256": "13f8a22fed3663e4f423d8e86f22a6150437b99c59dc74f876c9b3bbd4dc202a",
       "source_sha256": null,
-      "public_sha256": "cbf0b1b2d17ee1807961b818f29983c438acf16bd796bdf98623018f37260a0e",
+      "public_sha256": "15ca0a5d3a9bb9283794464d95fd33d49a10efa7efbdeb842ac5843576da30f4",
       "pre_pi_publisher_source_port_sha256": "9c7649fba1de17fa7cfbd9a5f19af6dd18d7be5c29f80b15f12ec50b512d88ec",
       "pi_publisher_source_port": "2026-10-14 source reconciliation; portable English code and retained public protections; no live changes.",
       "pre_r2_publication_docs_sha256": "2aaaa185daa40778e62f48afcff2a223d3cdc0e7ac0367f620bcd9d758c8493c",
@@ -901,7 +920,9 @@
       "r2_transport_source_sha256": null,
       "r2_transport_port": "publication/r2-publication-transport-port-20261103.json",
       "before_publication_documentation_reconciliation_sha256": "e77a21be1494d1da81cb8f3d7038c8e58e7da712efade256006ffe6612a30653",
-      "publication_documentation_reconciliation": "2026-11-04"
+      "publication_documentation_reconciliation": "2026-11-04",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": "cbf0b1b2d17ee1807961b818f29983c438acf16bd796bdf98623018f37260a0e"
     },
     {
       "path": "docs/v3/public-source-port-2026-10-13.md",
@@ -1141,14 +1162,16 @@
       "decision": "Selected Twitch API deadline and transport diagnostics port; retain configured public bindings and synthetic identities.",
       "before_sha256": "474b906aef2d61b33adc34cbe1a1eb86cfc88a0142e881af85f3b23f4f7fdc70",
       "source_sha256": null,
-      "public_sha256": "51a9a8f1e002f4f14e7513233e858c33eeec45f85846bba6f88a9a0a7bd66b62",
+      "public_sha256": "610d014f5541aa8e64aa1b73ed15c05040496ce29142d4a28ca842c1ff1164c3",
       "pre_twitch_observation_public_sha256": "ed3bb73f94d1501428678e0128eeef4988e6df6e622bf09414b1e282c58cd7ff",
       "port_date_jst": "2026-10-27",
       "pre_observability_reconciliation_sha256": "209603e882c772be3cfa5772783c19c6fbeece5b95526fe3bc0ba18abdaa6b20",
       "pre_twitch_api_deadline_public_sha256": "2de3603234a842bae7c2643ff56576e8f94d30c726be27f49701c0233f229e85",
       "prior_public_sha256": "2de3603234a842bae7c2643ff56576e8f94d30c726be27f49701c0233f229e85",
       "before_documentation_design_sha256": "d2ba3ae4e49d6a724ce1933d38f1c5f1a74ce6ad5d8a6af8bff6fe9f61ae1668",
-      "documentation_design_record": "publication/documentation-design-review-20261104.json"
+      "documentation_design_record": "publication/documentation-design-review-20261104.json",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": "51a9a8f1e002f4f14e7513233e858c33eeec45f85846bba6f88a9a0a7bd66b62"
     },
     {
       "path": "monitoring-v4/config/monitoring_v4_legacy_surface_contract.json",
@@ -1341,9 +1364,11 @@
       "decision": "Declare schema test dependency and retain the five clock observation warnings in the monitored surface.",
       "before_sha256": "c8e84afbe38c2f976fd8e501154fa234ac18a2a91261885afab202f27d742432",
       "source_sha256": null,
-      "public_sha256": "3505908dfb73a9cd26ff78cc86a8a18b9f796c7e98d6b3c6909be4c710efc89e",
+      "public_sha256": "cb7a3cbec0a94fe6240aff8894c8c80ea037b44b3764f3b69226de6d696407e7",
       "pre_monitoring_ci_repair_public_sha256": "dc4ced58a94a6009dbc77c9c654406617e8633065fc6dc0f2f29b8aa03b07ccb",
-      "port_date_jst": "2026-10-22"
+      "port_date_jst": "2026-10-22",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": "3505908dfb73a9cd26ff78cc86a8a18b9f796c7e98d6b3c6909be4c710efc89e"
     },
     {
       "path": "monitoring-v4/src/stream_contracts/monitoring_v4/__init__.py",
@@ -1506,8 +1531,8 @@
       "source_role": "development-monitoring",
       "decision": "Twitch observation and OCI-aware notifications; public bindings and English text retained",
       "before_sha256": null,
-      "source_sha256": "a2775eb4335d0641a586f1cb74a73d775ae652da2974182c075ec56d790ced6e",
-      "public_sha256": "d4ad2c85e02bf48a927baae158ffc8c7f2b954e17a29d558f197cd493ad7df9d",
+      "source_sha256": "f7b2cfec5d8e175fb3a9da085841d5bd5ff08dfd56fbc80c510bfb86494e9531",
+      "public_sha256": "35cca3f6b22c7edd1f9d3b38c90053695f16cdfa2432be75864934c7a088c6cd",
       "port_date_jst": "2026-10-21",
       "pre_twitch_observation_public_sha256": "975734669111c3d64a85f1d95983d19b7f5d076befcbe51ebd369599746e7a03",
       "pre_daily_reminder_public_sha256": "fdbad0e950af8f82ea903d8e8508db03abd44355f7a34865698f21200e638ed1",
@@ -1515,7 +1540,10 @@
       "notification_observation_time_port": "publication/notification-observation-time-port-20261101.json",
       "notification_observation_time_source_sha256": "1c5143b5e6ea1e4e9e662729e4d0b8c885596fe247bfc019a08471d035c9e6fb",
       "before_cra_observability_20261113_sha256": "b0825727e0abb53a413a45f1187546f2a64dc41b61985da2485d0df5255d9474",
-      "cra_observability_port": "publication/cra-observability-port-20261113.json"
+      "cra_observability_port": "publication/cra-observability-port-20261113.json",
+      "pre_storage_source_sha256": "a2775eb4335d0641a586f1cb74a73d775ae652da2974182c075ec56d790ced6e",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": "d4ad2c85e02bf48a927baae158ffc8c7f2b954e17a29d558f197cd493ad7df9d"
     },
     {
       "path": "monitoring-v4/src/stream_monitoring_v4/compatibility/twitch_public.py",
@@ -2235,14 +2263,16 @@
       "source_role": "public-pi-publisher-port",
       "before_sha256": null,
       "source_sha256": null,
-      "public_sha256": "311ce49940d3f99753b8a8fa921e0c81c387f2a41a54f11cd09cc9bb334cdbc9",
+      "public_sha256": "139a741352f5dc99fea5121251b4f9bdbfd3a69167793184ef79a0c6b413ddf6",
       "pi_publisher_source_port": "2026-10-14 source reconciliation; portable English code and retained public protections; no live changes.",
       "decision": "Pi publisher source reconciliation, portable paths, English source guide, and mock-based validation.",
       "before_r2_transport_port_sha256": "a880b9130ace2049cb9b57c03e7cd813b5f537fd47b5bb0e3982063a38454995",
       "r2_transport_source_sha256": null,
       "r2_transport_port": "publication/r2-publication-transport-port-20261103.json",
       "before_publication_documentation_reconciliation_sha256": "784a9dd135ac25d1bae841618fa2496cba015a1951e9613bbf9269a667edbef5",
-      "publication_documentation_reconciliation": "2026-11-04"
+      "publication_documentation_reconciliation": "2026-11-04",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": "311ce49940d3f99753b8a8fa921e0c81c387f2a41a54f11cd09cc9bb334cdbc9"
     },
     {
       "path": "ops/public-publisher/site/public/assets/dashboard-20261013.css",
@@ -2305,13 +2335,16 @@
       "source_role": "development-public-ui",
       "decision": "adapted",
       "before_sha256": "bab0d1b52ad3a7ad696a333d27c57c8e439bad9c2e05349373fa5025f50521d4",
-      "source_sha256": "356d84de419a82cdb1253bcf26e92799c22302b139c45d4018b37609c79c9887",
-      "public_sha256": "efaf308aa4516530ab6eb552fb8a84a12866bd883eabb8bab3d2061e19905302",
+      "source_sha256": "bb83498c54879f418817bb06d13ca628e8c120a6d2b5ae10e1852e1d20f05029",
+      "public_sha256": "bb83498c54879f418817bb06d13ca628e8c120a6d2b5ae10e1852e1d20f05029",
       "port_date_jst": "2026-10-20",
       "thumbnail_public_completion": "publication/thumbnail-public-completion-20261101.json",
       "before_system_check_details_public_sha256": "356d84de419a82cdb1253bcf26e92799c22302b139c45d4018b37609c79c9887",
       "system_check_details_port": "2026-11-14: selected System checks details, fixed component labels, original-age qualification and compatible optional public fields.",
-      "system_check_details_source_sha256": "efaf308aa4516530ab6eb552fb8a84a12866bd883eabb8bab3d2061e19905302"
+      "system_check_details_source_sha256": "efaf308aa4516530ab6eb552fb8a84a12866bd883eabb8bab3d2061e19905302",
+      "pre_storage_source_sha256": "356d84de419a82cdb1253bcf26e92799c22302b139c45d4018b37609c79c9887",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": "efaf308aa4516530ab6eb552fb8a84a12866bd883eabb8bab3d2061e19905302"
     },
     {
       "path": "ops/public-publisher/site/public/assets/ops-20261020.js",
@@ -2418,14 +2451,17 @@
       "source_role": "development-public-ui",
       "decision": "adapted",
       "before_sha256": "c973cf759460ed3c823ccf9c2f07ddb9dafd607a1607266cc7c3d11c3ec924de",
-      "source_sha256": "845608c6de82ef080686ce83a8b858e9eb8ac8113a2260aff238d0a52d14493b",
-      "public_sha256": "b9eaa6cfd21061dd485382259ea0c62164a41fb10c24002d21871a35e6a18446",
+      "source_sha256": "2ec385d9f9522ef558ff4eeb47aa606244ddeb0a9faf201a3f30e54fa4dd9841",
+      "public_sha256": "4cf7b8389608e769e091ee0ba04d210769a883a40e2ecbf7d3ffe2275d8c89c6",
       "pre_graph_display_sha256": "cfadf662a3455f92df0f7ad67f767a2835285aebe9d2068a3b8c8ce3ab4888a9",
       "graph_display_change": "Observed link arrows, explicit direct-path inference, and timestamp-preserving charts.",
       "pre_twitch_sli_resilience_sha256": "86762c0461a6249d1d652160906ad02ef8340f1b74f99c399e3a6253f19caed0",
       "twitch_sli_resilience": "Locally checked candidate only; production application held for fresh task.",
       "port_date_jst": "2026-10-20",
-      "thumbnail_public_completion": "publication/thumbnail-public-completion-20261101.json"
+      "thumbnail_public_completion": "publication/thumbnail-public-completion-20261101.json",
+      "pre_storage_source_sha256": "845608c6de82ef080686ce83a8b858e9eb8ac8113a2260aff238d0a52d14493b",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": "b9eaa6cfd21061dd485382259ea0c62164a41fb10c24002d21871a35e6a18446"
     },
     {
       "path": "ops/public-publisher/site/scripts/build_public.py",
@@ -4651,12 +4687,15 @@
       "path": "tests/test_public_map_collector.py",
       "source_role": "public-pi-publisher-port",
       "before_sha256": "26156d58535da0f2cc29547c22704fc7d003fc260bd916d0356f3143067a7c21",
-      "source_sha256": null,
-      "public_sha256": "a984504acbdc180b12b9743ae761913211b3ebaaf708a6b65292d4e49ae120ec",
+      "source_sha256": "14fcb4e2964f31cada04af50fa37dd4664ad7b43d9bdec2d91aa3d47d33e6d3a",
+      "public_sha256": "c4eabc58d0b24ab5705a32a8a82f40176724e1ae93e5f0fa9e21fa6ed3f72d56",
       "pi_publisher_source_port": "2026-10-14 source reconciliation; portable English code and retained public protections; no live changes.",
       "decision": "Pi publisher source reconciliation, portable paths, English source guide, and mock-based validation.",
       "before_cra_observability_20261113_sha256": "ecbef4f1147e7547ed06bae7e16843babec653a61118bf86a24967bf618d9954",
-      "cra_observability_port": "publication/cra-observability-port-20261113.json"
+      "cra_observability_port": "publication/cra-observability-port-20261113.json",
+      "pre_storage_source_sha256": null,
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": "a984504acbdc180b12b9743ae761913211b3ebaaf708a6b65292d4e49ae120ec"
     },
     {
       "path": "tests/test_public_private_paths.py",
@@ -5926,14 +5965,17 @@
       "path": "ops/public-publisher/site/public/assets/ops-20261027-notices.js",
       "source_role": "public-safe-source-or-dated-evidence",
       "before_sha256": null,
-      "source_sha256": "691f352818056913feb7e8b29b1170d6ec550c67c7cbdb1e62ce01ce9711918a",
-      "public_sha256": "ea2f3ac35aa1d61f00422a84e46a7c4802d1ca79c8be818be379e2288c4bbe1a",
+      "source_sha256": "878219ab035032686f793b5147cc7bf02b986c537b305a989a14f874925f8f7a",
+      "public_sha256": "b5d5da8339d0034f513ba5c4977f1eda004bd28454b0b1871876e274b37a4ee4",
       "port_date_jst": "2026-11-01",
       "thumbnail_transfer_recovery": "thumbnail-transfer-recovery-20261101",
       "decision": "Selected thumbnail transfer deadlines, private transfer diagnostics and missing-current-value renderer regression; preserve provider identity, request cadence and historical gaps.",
       "before_system_check_details_public_sha256": "691f352818056913feb7e8b29b1170d6ec550c67c7cbdb1e62ce01ce9711918a",
       "system_check_details_port": "2026-11-14: selected System checks details, fixed component labels, original-age qualification and compatible optional public fields.",
-      "system_check_details_source_sha256": "e17506600624daaf72b212c226e8a189e8694e70e0bf73c289fbc1133fe4a0ea"
+      "system_check_details_source_sha256": "e17506600624daaf72b212c226e8a189e8694e70e0bf73c289fbc1133fe4a0ea",
+      "pre_storage_source_sha256": "691f352818056913feb7e8b29b1170d6ec550c67c7cbdb1e62ce01ce9711918a",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": "ea2f3ac35aa1d61f00422a84e46a7c4802d1ca79c8be818be379e2288c4bbe1a"
     },
     {
       "path": "ops/public-publisher/site/tests/thumbnail-freshness-20261101.html",
@@ -6756,14 +6798,17 @@
       "source_role": "observation-contract-public-port",
       "decision": "Port bounded observation contracts, connected delivery, public projection and reviewed verification evidence.",
       "prior_public_sha256": null,
-      "public_sha256": "cf54ee201831f112d11689d1d9341384e4892761a87cd8c5509ea6055a303433",
-      "source_sha256": "6365529e7ca4b58b3497dc89e20538d23aa1ae95e9b6c8fc0e1e3d49b8a04f77",
+      "public_sha256": "24e29227351e90901be287fdf7f68b62c50a32b02ec01f834e8c1aa9446b49ca",
+      "source_sha256": "c2d45eb7d3c1222b45f89c3d920103fd37f8dec59b1bcc6bf3d7c4ac41d64808",
       "observation_completion_record": "publication/observation-completion-20261102.json",
       "audio_maintenance_before_sha256": "3caa0127e0646bb42918648944f09e9de605f2a536c4d944eecd23001f00645d",
       "audio_maintenance_port": "Verified planned stops for the public audio reference. Preserve the formal report, notifications and generic public host binding.",
       "before_system_check_details_public_sha256": "01f96bd99f047f704c1aa3db2caadafea5d199f396708ff7d7ba36a711a67668",
       "system_check_details_port": "2026-11-14: selected System checks details, fixed component labels, original-age qualification and compatible optional public fields.",
-      "system_check_details_source_sha256": "f66fa46daea403b223342528c9afb888b720715282bef028da8d7bc2da34b11a"
+      "system_check_details_source_sha256": "f66fa46daea403b223342528c9afb888b720715282bef028da8d7bc2da34b11a",
+      "pre_storage_source_sha256": "6365529e7ca4b58b3497dc89e20538d23aa1ae95e9b6c8fc0e1e3d49b8a04f77",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": "cf54ee201831f112d11689d1d9341384e4892761a87cd8c5509ea6055a303433"
     },
     {
       "path": "ops/systemd/stream-v3-external-watchdog.service.in",
@@ -7913,6 +7958,234 @@
       "decision": "Port the bounded 48-hour observer and maintenance handoff; retain public defaults, English prose, fixed window, durable history and fail-closed checks.",
       "port_record": "publication/nvidia-smoke-port-20261106.json",
       "port_date_jst": "2026-11-06"
+    },
+    {
+      "path": ".dockerignore",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": "202e2537dd0584bfc9c3629590f9c227fb19ae9aed799006b174b30d1a5c0916",
+      "source_sha256": null,
+      "public_sha256": "0e3088591360a0066f4d820aae6ccd0e919cfed313bc573b65b341c18b2a21cd",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": "202e2537dd0584bfc9c3629590f9c227fb19ae9aed799006b174b30d1a5c0916"
+    },
+    {
+      "path": ".gitignore",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": "3ea048b40dab6e01d79e4f5a2d7d804e16592edbbf4d9745b64a48e96609ecb4",
+      "source_sha256": null,
+      "public_sha256": "e236b9b2bfe28407c5b87b9abe573b61f89142aaa1660db73d2bc32288477672",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": "3ea048b40dab6e01d79e4f5a2d7d804e16592edbbf4d9745b64a48e96609ecb4"
+    },
+    {
+      "path": "docs/v3/single-node-dr-case-study.md",
+      "source_role": "public-documentation",
+      "decision": "English case study and links.",
+      "before_sha256": "2fb468fee87ffc453017e92ec0a78ebaf7ad85190095a471311c8a2963cb46e1",
+      "source_sha256": null,
+      "public_sha256": "0cf5d3bc36a669cdba9bed2c134601c4c77f677b8b75b6a53d519ecd74a52c6c",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": "2fb468fee87ffc453017e92ec0a78ebaf7ad85190095a471311c8a2963cb46e1"
+    },
+    {
+      "path": "docs/v3/stream-storage.md",
+      "source_role": "public-documentation",
+      "decision": "English case study and links.",
+      "before_sha256": null,
+      "source_sha256": null,
+      "public_sha256": "fb4a5250385018cacd5b68c549ca0f8c35595e9819d17737fb43f13919ba371f",
+      "storage_port": "publication/stream-storage-docs-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "monitoring-v4/deploy/grafana/stream-v3-dell-storage.json",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "55bd48ec3d4fb5b8e190f918b88f343b0219fb14eb2e49dc6eba2ecb60d12ac4",
+      "public_sha256": "abac509656f145ad37b49e3be1a04f9c3d84fff92cb7a8342dc3bb4005df8c22",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "monitoring-v4/deploy/prometheus/dell_storage.rules.yml",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "dc115628f40eda2203ef6f6741eb994cee47e5e781b1c80f1f5b0cdfb97eabbe",
+      "public_sha256": "abe9400ff903ca1c0b4f25c38f3ef688ba19d7717278c238be75914f918662de",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "monitoring-v4/deploy/prometheus/dell_storage.scrape.yml",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "cdcd6512300378ef88f1ff4ae6d885fc3272c0066f4d50dcfba1d9b793a6b7c6",
+      "public_sha256": "cdcd6512300378ef88f1ff4ae6d885fc3272c0066f4d50dcfba1d9b793a6b7c6",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "monitoring-v4/deploy/systemd/stream-v4-dell-storage.service.in",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "e57e08458a151cc90137ea556ad61a9d5489c6967815f1fb2d40316aac9795a3",
+      "public_sha256": "0b1098907a0e150e9292bd2215f6d5aaa11f99f15c4f2052dd0d1670d1af9259",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "monitoring-v4/src/stream_monitoring_v4/compatibility/dell_storage.py",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "674adf7f1d5b596fba41ffcbde3dfe58bd0d9e5dc49f477acc988882402f148f",
+      "public_sha256": "501c6160a5c6c52b75ff85193d740a5cb045ab7e3350017e56da9ff02a3327a7",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "monitoring-v4/tests/dell_storage.test.yml",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "54725b48e8f68087bc807792b983e79ff41af4af9ffca9cba595c0b699efc5fd",
+      "public_sha256": "b0c803afd9119418935f4ab1a9d7b1298dbcf8478f1e4e7147cbad100df6d6cb",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "monitoring-v4/tests/test_dell_storage.py",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "f72113951f32e57245567b5deda6faca992f80d24098048878d1a765d2e17238",
+      "public_sha256": "a5fefc953e2bae80f2e6ba7fd19c0acb77b0102015b6b2f5a36e7574df2631a6",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "ops/public-publisher/site/tests/observability.test.mjs",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "f778b3272bc161cd10b48cbf97169305d7cb31519777be00adcd4efe69fdcb59",
+      "public_sha256": "f778b3272bc161cd10b48cbf97169305d7cb31519777be00adcd4efe69fdcb59",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "ops/scripts/stage_shared_release.py",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "cbe7b3562786ea89124d80e359d6206d65e714a13cae9548b5cc4ebbf3ea8282",
+      "public_sha256": "ec9d758096db1c383cccf180f6e389a1614fad332806ca751560b61e28167b98",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "ops/scripts/stream_v3_recovery_images.py",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "89c4a9bec3d9fe5daa90c3ef1728b4c4d2cb45a75b5ee8f5475e30c6d8c97114",
+      "public_sha256": "f8f57367e3fdd17774cb84d04b4f7fad2acbb0d99b82a43ab0be21467c12e9af",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "ops/scripts/stream_v3_storage.py",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "29cad98fe541b2a36a02e6ee1f71e9b546d3c81deb781fc77247b02e8a9d9a8e",
+      "public_sha256": "6ec5081b650488c892318efbbee19cd1199492bd5e2b5df9463a928c0ed28feb",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "ops/scripts/stream_v3_storage_guard.py",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "5e41fec25ddf532ca2962d4927827ee2645c2c6e78e51f93fa61db8dd8a3325b",
+      "public_sha256": "4e4a77ebb9b236bcced336f6a1fec22f615baa236872fe92dd965b6c9d80b41c",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "ops/scripts/v3_k3s_preflight.py",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": "50083e8eaa98ad118bb54f59e96a8e3726210b3d0b9d4d696c2d3a85eea3269a",
+      "source_sha256": "b557e354327afac78ff746f3c2f5c6947c5d2923b43ef385b40cf8bb8b258d83",
+      "public_sha256": "c0424e0ef0109919db6ba0fc67d072f822e0c8271df4bf1ffed71f8c7c5cf622",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": "50083e8eaa98ad118bb54f59e96a8e3726210b3d0b9d4d696c2d3a85eea3269a"
+    },
+    {
+      "path": "ops/systemd/stream-v3-storage.service.in",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "cb4d4f225ce65d8b2d97c1dccc1772d3d357cd6bfd2f220b7397d568f42c7368",
+      "public_sha256": "cb4d4f225ce65d8b2d97c1dccc1772d3d357cd6bfd2f220b7397d568f42c7368",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "tests/test_public_observability.py",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "7b3e46250f1cec20aa39327402dafc66e72440699624101e633670e2f9e11387",
+      "public_sha256": "ebccfe7a53bf3b32066664eb61b14b1e94ec4d2465450f2f5ef59ab033a9b4ec",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "tests/test_stage_shared_release.py",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "466ddd0a655194ebd8244e2701c9df0d3b8698dbafa24077fd7542b037823224",
+      "public_sha256": "42c8f873bf6bc5b7b8af9f645f3c0bf5b26202769d2c3d484e722ee314347e1c",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "tests/test_stream_v3_storage.py",
+      "source_role": "storage-public-port",
+      "decision": "Selected capacity, recovery, notification and public display changes.",
+      "before_sha256": null,
+      "source_sha256": "f001b7cf7ed2d614e31246786a3ebf1ea25735dec12bf1de441d875312043820",
+      "public_sha256": "e4a6e167ade9e9570edf59235d36cb989421ea8a98037f2c642761e2c6778a4d",
+      "storage_port": "publication/stream-storage-code-port-20261224.json",
+      "storage_before_sha256": null
+    },
+    {
+      "path": "publication/stream-storage-docs-20261224.json",
+      "source_role": "public-port-record",
+      "decision": "Selected file hashes, provenance and verification scope for the storage port.",
+      "before_sha256": null,
+      "source_sha256": null,
+      "public_sha256": "0970914001791e0d6b18ac86c1d4d00b39f56025c358ce71935cf02ba436edcf",
+      "reconciliation_id": "stream-storage-20261224"
+    },
+    {
+      "path": "publication/stream-storage-code-port-20261224.json",
+      "source_role": "public-port-record",
+      "decision": "Selected file hashes, provenance and verification scope for the storage port.",
+      "before_sha256": null,
+      "source_sha256": null,
+      "public_sha256": "2a27fe54e2fb9ed7d4f1c9037d8c3d99556798042c7220da2ab340a07c1d2009",
+      "reconciliation_id": "stream-storage-20261224"
     }
   ],
   "omissions": [
@@ -7999,7 +8272,9 @@
     "publication/nvidia-smoke-port-20261106.json",
     "publication/maintenance-notifications-port-20261106.json",
     "publication/nvidia-smoke-recovery-policy-20261107.json",
-    "publication/nvidia-smoke-pod-transitions-20261107.json"
+    "publication/nvidia-smoke-pod-transitions-20261107.json",
+    "publication/stream-storage-docs-20261224.json",
+    "publication/stream-storage-code-port-20261224.json"
   ],
   "evidence_checkpoint_cutoff_jst": "2026-11-23T00:04:04+09:00",
   "documentation_audience": "hiring and technical reviewers",
@@ -8491,5 +8766,21 @@
     "deployment_performed": false,
     "commit_or_push_performed": false,
     "operation_flags_scope": "Flags describe the dated port preparation before Git publication; later Git history records publication separately."
+  },
+  "storage_and_observability": {
+    "id": "stream-storage-20261224",
+    "prepared_at_jst": "2026-12-24T21:42:36+09:00",
+    "write_order": [
+      "publication/stream-storage-docs-20261224.json",
+      "publication/stream-storage-code-port-20261224.json",
+      "publication/source-map.json"
+    ],
+    "documentation_record": "publication/stream-storage-docs-20261224.json",
+    "code_record": "publication/stream-storage-code-port-20261224.json",
+    "code_file_count": 27,
+    "documentation_file_count": 13,
+    "incident_and_rollout_evidence_cutoff_jst": "2026-12-24T09:46:17+09:00",
+    "deployment_performed": false,
+    "scope": "Public source port. Earlier operation flags and evidence cutoffs describe their original windows."
   }
 }

@@ -54,6 +54,7 @@ uninterrupted frame delivery over the full period remain unmeasured.
 
 | What the project demonstrates | Evidence |
 | --- | --- |
+| Protect recovery capacity on a shared host | A [disk pressure incident](docs/operational-case-studies.md#13-one-full-disk-blocked-both-senders) stopped both senders. Release checks and image protection now reduce the risk while independent storage awaits hardware procurement. |
 | Recover an output connection while retaining the encoder | Same-process FIFO recovery, protocol-stage measurements and a corrected audio rollout; [measured recovery case](docs/v3/ffmpeg-fifo-measurements.md). |
 | Preserve a usable public URL through changes and recovery | Same-URL checkpoints, retained migration evidence, and recovery guards. |
 | Diagnose faults across several layers | Network stalls, a watchdog that rejected a new relay port, and stale public-cache incidents. |

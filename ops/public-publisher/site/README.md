@@ -13,6 +13,10 @@ explains the differences imported from the publisher working tree.
 The [R2 transport guide](../../../docs/v3/r2-publication-transport.md) covers
 the later uploader, receipt reconciliation, IPv6 preference and private DNS.
 
+The [Observability section](../../../docs/v3/public-publisher-boundary.md#storage-observability)
+shows the latest verified disk, recovery image and backup states. An absent
+or stale sample clears the values without affecting the other system checks.
+
 ## Source Layout
 
 | Path | Purpose |
@@ -43,6 +47,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
 .venv/bin/python -m pytest -q tests/test_public_*.py ops/public-publisher/status/tests ops/public-publisher/site/tests
 node --test ops/public-publisher/site/cloudflare-worker/tests/r2-worker.test.mjs
+node --test ops/public-publisher/site/tests/observability.test.mjs
 .venv/bin/python ops/scripts/validate_public_port.py
 ```
 

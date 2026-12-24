@@ -973,6 +973,54 @@
       if (i.unit === "count") return String(Math.round(i.value));
       return `${i.value} ${i.unit || ""}`.trim();
     }
+    const diskStates = new Map([
+      ["normal", ["good", "Normal"]], ["watch", ["warning", "Watch"]], ["critical", ["critical", "Critical"]]
+    ]);
+    const imageStates = new Map([
+      ["protected", ["good", "Protected"]], ["unprotected", ["warning", "Incomplete"]], ["mismatch", ["critical", "Check failed"]]
+    ]);
+    const backupStates = new Map([
+      ["idle", ["idle", "Idle", "No start request"]],
+      ["starting", ["warning", "Requested", "Awaiting readiness"]],
+      ["ready", ["good", "Ready", "Startup complete"]],
+      ["missing", ["serious", "Missing", "Unavailable"]]
+    ]);
+    function renderObservability(d) {
+      // An old open page can receive this script while its replacement is publishing.
+      if (!$("observability")) return;
+      const o = d.prom?.observability;
+      const sample = (d.prom || latestData?.prom)?.observability?.observed_at;
+      const age = Number.isSafeInteger(sample) ? now() - sample : NaN;
+      const stamp = Number.isSafeInteger(sample) && sample > 0 && age >= -2
+        ? jst(sample, { hour: "2-digit", minute: "2-digit", second: "2-digit" }) + " JST" : null;
+      // The parent feed expires after 180 s. Its sample may already be 120 s old
+      // when collected. Never advance the source clock on a site refresh.
+      const valid = o && stamp && age <= 300 && sample === o.observed_at
+        && toSec(d.prom.generated_at) - sample >= -2 && toSec(d.prom.generated_at) - sample <= 120
+        && finite(o.headroom_gb) && Math.abs(o.headroom_gb) < 1e10
+        && Number.isSafeInteger(o.images_required) && o.images_required > 0 && o.images_required < 2 ** 31
+        && Number.isSafeInteger(o.images_protected) && o.images_protected >= 0 && o.images_protected <= o.images_required
+        && (o.images === "mismatch" || (o.images === "protected") === (o.images_protected === o.images_required))
+        && typeof o.shared_host === "boolean" && diskStates.has(o.storage) && imageStates.has(o.images) && backupStates.has(o.backup);
+      const stale = stamp && (age > 300 || d.freshness.prom.state === "stale");
+      $("observedTime").textContent = valid ? `Observed ${stamp} · ${ago(sample)}`
+        : stale ? `Out of date · last observed ${stamp} (${ago(sample)})` : "No recent observation";
+      const unknown = ["unknown", "Unknown", "—"];
+      const [state, label, backup] = valid ? backupStates.get(o.backup) : unknown;
+      setBadge("diskStatus", ...(valid ? diskStates.get(o.storage) : unknown));
+      setBadge("imageStatus", ...(valid ? imageStates.get(o.images) : unknown));
+      setBadge("backupStatus", state, label);
+      $("diskValue").textContent = valid ? `${o.headroom_gb.toFixed(1)} GB` : "—";
+      $("diskNote").textContent = valid && o.headroom_gb < 0
+        ? "Free space is below the broadcast reserve." : "Free space after the broadcast reserve.";
+      $("imageValue").textContent = valid ? `${o.images_protected} of ${o.images_required}` : "—";
+      $("imageNote").textContent = valid && o.images === "mismatch"
+        ? "A required image is missing or a deployment differs from its expected version."
+        : "Images protected from automatic cleanup.";
+      $("backupValue").textContent = backup;
+      $("backupNote").textContent = valid && o.shared_host
+        ? "The primary and backup share one host." : "Readiness is checked on startup.";
+    }
     function renderChecks(d) {
       const groups = /* @__PURE__ */ new Map();
       for (const i of d.prom?.items || []) {
@@ -1028,6 +1076,7 @@
       for (const [name, fn] of [
         ["status", () => renderStatus(m)],
         ["now", () => renderNow(m)],
+        ["observability", () => renderObservability(d)],
         ["transfer", () => renderTransfer(d)],
         ["timeline", () => renderTimeline(m)],
         ["clocks", () => renderClocks(d)],
@@ -1053,6 +1102,7 @@
       const m = model(d);
       renderStatus(m);
       renderNow(m);
+      renderObservability(d);
       const clock = d.freshness.clock, rel = d.freshness.rel;
       if (clock.state === "fresh") $("clockStamp").textContent = `Measured ${jst(clock.generatedAt)} JST \xB7 ${ago(clock.generatedAt)}`;
       if (rel.state === "fresh") $("relStamp").textContent = `Measured ${jst(rel.generatedAt)} JST \xB7 ${ago(rel.generatedAt)}`;

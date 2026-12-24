@@ -1,0 +1,30 @@
+[Unit]
+Description=Dell stream storage facts for arena Prometheus
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=@USER@
+Group=@GROUP@
+ExecStart=/usr/bin/python3 -I -B @ROOT@/dell_storage.py --release @RELEASE@ --target @TARGET@
+Nice=10
+CPUQuota=10%
+MemoryMax=64M
+TasksMax=12
+Restart=on-failure
+RestartSec=20
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

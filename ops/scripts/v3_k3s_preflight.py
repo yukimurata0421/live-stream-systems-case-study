@@ -112,8 +112,16 @@ def dockerignore_check(path: Path = ROOT / ".dockerignore") -> Check:
     )
 
 
-def preflight(*, overlay: str = "shadow", runner: RunCommand = run_command, which: Which = shutil.which) -> dict[str, object]:
+def preflight(*, overlay: str = "shadow", runner: RunCommand = run_command, which: Which = shutil.which,
+              peak_bytes: int = 8 * 1024**3, peak_inodes: int = 200_000) -> dict[str, object]:
     checks: list[Check] = []
+    if overlay != "shadow":
+        # Use the same isolated interpreter as the signing service.
+        checks.append(run_check("storage:deployment", [
+            "/usr/bin/python3", "-I", "-B", "ops/scripts/stream_v3_storage_guard.py",
+            "--peak-bytes", str(max(peak_bytes, 8 * 1024**3)),
+            "--peak-inodes", str(max(peak_inodes, 200_000)),
+        ], runner=runner))
     validate_command = ["python3", "ops/scripts/validate_k3s_manifests.py"]
     if overlay != "shadow":
         validate_command.extend(["--overlay", overlay])
@@ -174,10 +182,10 @@ def preflight(*, overlay: str = "shadow", runner: RunCommand = run_command, whic
         "ok": not blockers,
         "checks": [check.to_dict() for check in checks],
         "blockers": blockers,
-        "next_apply_command": (
+        "next_apply_command": None if blockers else (
             f"kubectl kustomize --load-restrictor=LoadRestrictionsNone deploy/k3s/{overlay} | kubectl apply -f -"
         ),
-        "next_build_command": next_build_command(image_tools),
+        "next_build_command": None if blockers else next_build_command(image_tools),
     }
 
 
@@ -215,8 +223,13 @@ def main(argv: list[str] | None = None) -> int:
         default="shadow",
         help="kustomize overlay to validate and suggest for apply; default: shadow",
     )
+    parser.add_argument("--peak-bytes", type=int, default=8 * 1024**3,
+                        help="maximum additional bytes including build, import, unpack and staging (minimum 8 GiB)")
+    parser.add_argument("--peak-inodes", type=int, default=200_000)
     args = parser.parse_args(argv)
-    report = preflight(overlay=args.overlay)
+    if args.peak_bytes < 0 or args.peak_inodes < 0:
+        parser.error("negative storage estimate")
+    report = preflight(overlay=args.overlay, peak_bytes=args.peak_bytes, peak_inodes=args.peak_inodes)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True))
     else:

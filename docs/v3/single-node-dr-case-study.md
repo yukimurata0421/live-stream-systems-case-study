@@ -5,6 +5,10 @@ an explicit trade-off: the deployment is small and understandable, but node,
 disk, or host failure can affect the entire delivery plane. This document
 summarizes the public DR model and the first measured drill.
 
+The [December 23 eviction](../operational-case-studies.md#13-one-full-disk-blocked-both-senders)
+later demonstrated that risk. The [storage controls](stream-storage.md)
+document what the release check covers while separate hardware is pending.
+
 ## Risk Model
 
 The delivery node owns:

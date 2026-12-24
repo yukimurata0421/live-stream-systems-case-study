@@ -1,0 +1,35 @@
+[Unit]
+Description=Read-only Dell stream capacity and recovery image observation
+After=local-fs.target k3s.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -I -B @RELEASE@/stream_v3_storage.py publish --target @RELEASE@/dell-storage-target.json
+Environment=GOMAXPROCS=1 HOME=/tmp
+RuntimeDirectory=stream-v3-storage
+RuntimeDirectoryMode=0755
+UMask=0022
+Restart=on-failure
+RestartSec=20
+Nice=15
+CPUQuota=25%
+MemoryMax=256M
+TasksMax=32
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+CapabilityBoundingSet=
+InaccessiblePaths=-/run/stream-v3-control -/run/cra-agent -/var/lib/stream-recovery-control
+
+[Install]
+WantedBy=multi-user.target

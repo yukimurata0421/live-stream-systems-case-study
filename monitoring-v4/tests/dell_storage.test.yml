@@ -1,0 +1,189 @@
+rule_files:
+  - ../deploy/prometheus/dell_storage.rules.yml
+evaluation_interval: 30s
+tests:
+  - name: Display-only warnings, eviction window, missing backup, image protection and recovery
+    interval: 30s
+    input_series:
+      - &up {series: 'up{job="stream_v3_dell_storage",instance="test"}', values: '1x100'}
+      - &valid {series: 'stream_v3_dell_storage_valid{job="stream_v3_dell_storage",instance="test"}', values: '1x100'}
+      - &at {series: 'stream_v3_dell_storage_sampled_at{job="stream_v3_dell_storage",instance="test"}', values: '0+30x100'}
+      - &capacity {series: 'stream_v3_dell_storage_capacity_bytes{job="stream_v3_dell_storage",instance="test"}', values: '500235124736x100'}
+      - &free {series: 'stream_v3_dell_storage_available_bytes{job="stream_v3_dell_storage",instance="test"}', values: '147000000000 125000000000 106000000000 24853413888 81770000000 147000000000x95'}
+      - &reserve {series: 'stream_v3_dell_storage_reserve_bytes{job="stream_v3_dell_storage",instance="test"}', values: '105049376195x100'}
+      - &parallel {series: 'stream_v3_dell_storage_parallel_bytes{job="stream_v3_dell_storage",instance="test"}', values: '2147483648x100'}
+      - &inodes {series: 'stream_v3_dell_storage_inodes{job="stream_v3_dell_storage",instance="test"}', values: '10000000x100'}
+      - &ifree {series: 'stream_v3_dell_storage_inodes_free{job="stream_v3_dell_storage",instance="test"}', values: '9000000x100'}
+      - &pressure {series: 'stream_v3_dell_storage_pressure{job="stream_v3_dell_storage",instance="test"}', values: '0 0 0 1 0x96'}
+      - &taint {series: 'stream_v3_dell_storage_taint{job="stream_v3_dell_storage",instance="test"}', values: '0x100'}
+      - &drift {series: 'stream_v3_dell_storage_workload_drift{job="stream_v3_dell_storage",instance="test"}', values: '0x100'}
+      - &required {series: 'stream_v3_dell_storage_images_required{job="stream_v3_dell_storage",instance="test"}', values: '9x100'}
+      - &exact {series: 'stream_v3_dell_storage_images_exact{job="stream_v3_dell_storage",instance="test"}', values: '9 9 9 8 9x96'}
+      - &pinned {series: 'stream_v3_dell_storage_images_pinned{job="stream_v3_dell_storage",instance="test"}', values: '9 9 9 8 0 9x95'}
+      - &evict {series: 'stream_v3_dell_storage_eviction_bytes{job="stream_v3_dell_storage",instance="test"}', values: '25011756609x100'}
+      - &safe {series: 'stream_v3_dell_storage_gc_safe_bytes{job="stream_v3_dell_storage",instance="test"}', values: '80037619958x100'}
+      - &goal {series: 'stream_v3_dell_storage_gc_target_bytes{job="stream_v3_dell_storage",instance="test"}', values: '100047024948x100'}
+      - &reclaim {series: 'stream_v3_dell_storage_reclaim_bytes{job="stream_v3_dell_storage",instance="test"}', values: '75035269828x100'}
+      - &shared {series: 'stream_v3_dell_storage_shared_node{job="stream_v3_dell_storage",instance="test"}', values: '1x100'}
+      - &present {series: 'stream_v3_dell_storage_backup_present{job="stream_v3_dell_storage",instance="test"}', values: '1x100'}
+      - &desired {series: 'stream_v3_dell_storage_backup_desired{job="stream_v3_dell_storage",instance="test"}', values: '0 0 0 1x5 0x91'}
+      - &ready {series: 'stream_v3_dell_storage_backup_ready{job="stream_v3_dell_storage",instance="test"}', values: '0x6 1 1 0x91'}
+    alert_rule_test:
+      - {eval_time: 150s, alertname: StreamV3DellBackupNotReady, exp_alerts: []}
+      - eval_time: 3m
+        alertname: StreamV3DellBackupNotReady
+        exp_alerts:
+          - exp_labels: {severity: critical, component: dell-storage}
+            exp_annotations: {summary: The requested YouTube backup has too few Ready replicas}
+      - {eval_time: 210s, alertname: StreamV3DellBackupNotReady, exp_alerts: []}
+      - {eval_time: 5m, alertname: StreamV3DellBackupNotReady, exp_alerts: []}
+      - {eval_time: 0m, alertname: StreamV3DellStoragePressure, exp_alerts: []}
+      - eval_time: 30s
+        alertname: StreamV3DellStoragePressure
+        exp_alerts: []
+      - eval_time: 1m
+        alertname: StreamV3DellStoragePressure
+        exp_alerts: &critical
+          - exp_labels: {severity: critical, component: dell-storage}
+            exp_annotations: {summary: Stream disk space or inodes are critical or the node reports disk pressure}
+      - {eval_time: 90s, alertname: StreamV3DellStoragePressure, exp_alerts: *critical}
+      - {eval_time: 2m, alertname: StreamV3DellStoragePressure, exp_alerts: *critical}
+      - {eval_time: 150s, alertname: StreamV3DellStoragePressure, exp_alerts: []}
+      - eval_time: 90s
+        alertname: StreamV3DellRecoveryImagesUnsafe
+        exp_alerts: &missing
+          - exp_labels: {severity: critical, component: dell-storage}
+            exp_annotations: {summary: A recovery image or workload is missing or differs from its expected identity}
+      - eval_time: 2m
+        alertname: StreamV3DellRecoveryImagesUnsafe
+        exp_alerts: []
+      - {eval_time: 150s, alertname: StreamV3DellRecoveryImagesUnsafe, exp_alerts: []}
+      - {eval_time: 4m, alertname: StreamV3DellStorageObservationUnavailable, exp_alerts: []}
+    promql_expr_test:
+      - {expr: 'stream_v3:dell_storage_pressure_level', eval_time: 30s, exp_samples: [{labels: 'stream_v3:dell_storage_pressure_level{}', value: 1}]}
+      - {expr: 'stream_v3:dell_storage_images_level', eval_time: 2m, exp_samples: [{labels: 'stream_v3:dell_storage_images_level{}', value: 1}]}
+      - {expr: 'stream_v3:dell_storage_backup_state', eval_time: 0m, exp_samples: [{labels: 'stream_v3:dell_storage_backup_state{}', value: 0}]}
+      - {expr: 'stream_v3:dell_storage_backup_state', eval_time: 3m, exp_samples: [{labels: 'stream_v3:dell_storage_backup_state{}', value: 1}]}
+      - {expr: 'stream_v3:dell_storage_backup_state', eval_time: 210s, exp_samples: [{labels: 'stream_v3:dell_storage_backup_state{}', value: 2}]}
+  - name: Missing or incomplete observations cannot mean healthy
+    interval: 30s
+    input_series:
+      - *up
+      - *valid
+    alert_rule_test:
+      - {eval_time: 60s, alertname: StreamV3DellStorageObservationUnavailable, exp_alerts: []}
+      - eval_time: 90s
+        alertname: StreamV3DellStorageObservationUnavailable
+        exp_alerts: []
+    promql_expr_test:
+      - {expr: 'stream_v3:dell_storage_pressure_level', eval_time: 90s, exp_samples: []}
+      - {expr: 'stream_v3:dell_storage_images_level', eval_time: 90s, exp_samples: []}
+  - name: Repeated old samples expire even when the endpoint responds
+    interval: 30s
+    input_series:
+      - *up
+      - *valid
+      - {series: 'stream_v3_dell_storage_sampled_at{job="stream_v3_dell_storage",instance="test"}', values: '0x100'}
+      - *capacity
+      - *free
+      - *reserve
+      - *parallel
+      - *inodes
+      - *ifree
+      - *pressure
+      - *taint
+      - *drift
+      - *required
+      - *exact
+      - *pinned
+      - *evict
+      - *safe
+      - *goal
+      - *reclaim
+      - *shared
+      - *present
+      - *desired
+      - *ready
+    alert_rule_test:
+      - {eval_time: 2m, alertname: StreamV3DellStoragePressure, exp_alerts: *critical}
+      - {eval_time: 4m, alertname: StreamV3DellStorageObservationUnavailable, exp_alerts: []}
+    promql_expr_test:
+      - {expr: 'stream_v3:dell_storage_pressure_level', eval_time: 150s, exp_samples: []}
+  - name: Inodes, taints, workload drift and the minimum history for a forecast
+    interval: 30s
+    input_series:
+      - *up
+      - *valid
+      - *at
+      - *capacity
+      - {series: 'stream_v3_dell_storage_available_bytes{job="stream_v3_dell_storage",instance="test"}', values: '150000000000-120000000x100'}
+      - *reserve
+      - *parallel
+      - *inodes
+      - {series: 'stream_v3_dell_storage_inodes_free{job="stream_v3_dell_storage",instance="test"}', values: '1000000 500000 9000000x98'}
+      - *pressure
+      - {series: 'stream_v3_dell_storage_taint{job="stream_v3_dell_storage",instance="test"}', values: '0 0 1 0x97'}
+      - {series: 'stream_v3_dell_storage_workload_drift{job="stream_v3_dell_storage",instance="test"}', values: '1 0x99'}
+      - *required
+      - *exact
+      - *pinned
+      - *evict
+      - *safe
+      - *goal
+      - *reclaim
+      - *shared
+      - *present
+      - *desired
+      - *ready
+    alert_rule_test:
+      - {eval_time: 0m, alertname: StreamV3DellRecoveryImagesUnsafe, exp_alerts: *missing}
+      - {eval_time: 0m, alertname: StreamV3DellStoragePressure, exp_alerts: []}
+      - {eval_time: 30s, alertname: StreamV3DellStoragePressure, exp_alerts: *critical}
+      - {eval_time: 60s, alertname: StreamV3DellStoragePressure, exp_alerts: *critical}
+      - {eval_time: 90s, alertname: StreamV3DellStoragePressure, exp_alerts: *critical}
+      - {eval_time: 10m, alertname: StreamV3DellStoragePressure, exp_alerts: []}
+      - {eval_time: 30m, alertname: StreamV3DellStoragePressure, exp_alerts: []}
+    promql_expr_test:
+      - {expr: 'stream_v3:dell_storage_pressure_level', eval_time: 30m, exp_samples: [{labels: 'stream_v3:dell_storage_pressure_level{}', value: 1}]}
+      - {expr: 'ALERTS{component="dell-storage"}', eval_time: 30m, exp_samples: []}
+  - name: An absent scrape job yields unknown without alerting
+    interval: 30s
+    input_series: []
+    alert_rule_test:
+      - {eval_time: 2m, alertname: StreamV3DellStorageObservationUnavailable, exp_alerts: []}
+    promql_expr_test:
+      - {expr: '(stream_v3:dell_storage_sample_at * 0 + 1) or vector(0)', eval_time: 2m, exp_samples: [{labels: '{}', value: 0}]}
+      - {expr: 'ALERTS{component="dell-storage"}', eval_time: 2m, exp_samples: []}
+  - name: Distinguish a missing backup Deployment from a missing source
+    interval: 30s
+    input_series:
+      - {series: 'up{job="stream_v3_dell_storage",instance="test"}', values: '1 0x8'}
+      - *valid
+      - *at
+      - *capacity
+      - *free
+      - *reserve
+      - *parallel
+      - *inodes
+      - *ifree
+      - *pressure
+      - *taint
+      - {series: 'stream_v3_dell_storage_workload_drift{job="stream_v3_dell_storage",instance="test"}', values: '1x10'}
+      - *required
+      - *exact
+      - *pinned
+      - *evict
+      - *safe
+      - *goal
+      - *reclaim
+      - *shared
+      - {series: 'stream_v3_dell_storage_backup_present{job="stream_v3_dell_storage",instance="test"}', values: '0x10'}
+      - {series: 'stream_v3_dell_storage_backup_desired{job="stream_v3_dell_storage",instance="test"}', values: '0x10'}
+      - {series: 'stream_v3_dell_storage_backup_ready{job="stream_v3_dell_storage",instance="test"}', values: '0x10'}
+    alert_rule_test:
+      - {eval_time: 0m, alertname: StreamV3DellRecoveryImagesUnsafe, exp_alerts: *missing}
+      - {eval_time: 2m, alertname: StreamV3DellStorageObservationUnavailable, exp_alerts: []}
+    promql_expr_test:
+      - {expr: 'stream_v3:dell_storage_backup_state', eval_time: 0m, exp_samples: [{labels: 'stream_v3:dell_storage_backup_state{}', value: 3}]}
+      - {expr: 'stream_v3:dell_storage_backup_state', eval_time: 30s, exp_samples: []}
+      - {expr: 'stream_v3:dell_storage_images_level', eval_time: 30s, exp_samples: []}

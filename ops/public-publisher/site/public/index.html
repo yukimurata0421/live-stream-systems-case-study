@@ -15,7 +15,7 @@
         <span><strong>Tokyo Flight Tracker</strong><small>ADS-B · Tsuchiura, Japan · 24/7 broadcast</small></span>
       </a>
       <nav aria-label="Sections">
-        <a href="#now">Now</a><a href="#day">24 hours</a><a href="#clocks">Clocks</a><a href="#reliability">Reliability</a><a href="#incidents">Incidents</a><a href="#checks">Checks</a>
+        <a href="#now">Now</a><a href="#observability">Observability</a><a href="#day">24 hours</a><a href="#clocks">Clocks</a><a href="#reliability">Reliability</a><a href="#incidents">Incidents</a><a href="#checks">Checks</a>
       </nav>
     </header>
 
@@ -64,6 +64,30 @@
       </figure>
     </section>
 
+    <section id="observability" aria-labelledby="observabilityTitle">
+      <div class="section-head">
+        <h2 id="observabilityTitle">Observability</h2>
+        <p id="observedTime">Waiting for a recent observation</p>
+      </div>
+      <div class="recovery-grid">
+        <article>
+          <header><h3>Disk headroom</h3><span class="badge" id="diskStatus" data-state="unknown">Unknown</span></header>
+          <p class="tile-value" id="diskValue">—</p>
+          <p class="recovery-note" id="diskNote">Free space after the broadcast reserve.</p>
+        </article>
+        <article>
+          <header><h3>Recovery images</h3><span class="badge" id="imageStatus" data-state="unknown">Unknown</span></header>
+          <p class="tile-value" id="imageValue">—</p>
+          <p class="recovery-note" id="imageNote">Images protected from automatic cleanup.</p>
+        </article>
+        <article>
+          <header><h3>Backup sender</h3><span class="badge" id="backupStatus" data-state="unknown">Unknown</span></header>
+          <p class="tile-value" id="backupValue">—</p>
+          <p class="recovery-note" id="backupNote">Readiness is checked on startup.</p>
+        </article>
+      </div>
+    </section>
+
     <section id="day" aria-labelledby="dayTitle">
       <div class="section-head"><h2 id="dayTitle">Last 24 hours</h2><p>Upload bitrate axis is zoomed to show small dips. Hover to read a point. Times are JST.</p></div>
       <div class="timeline" id="timeline"></div>
@@ -106,7 +130,8 @@
 
     <footer class="footer">
       <p>Tokyo Flight Tracker · ARENA receiver evaluation project · local ADS-B reception, not for navigation.</p>
-      <p>Data path: arena-server → Raspberry Pi → GCS → Cloudflare. Raw data:
+      <p>Published via Raspberry Pi → Cloudflare R2 → Cloudflare Workers.</p>
+      <p>Public data ·
         <a href="./stream-v3-prometheus.json">metrics</a> · <a href="./stream-v3-loki.json">events</a> · <a href="./reliability-indicators.json">reliability</a> · <a href="./relay-observation.json">relay</a> · <a href="./twitch-sli.json">Twitch SLI</a> · <a href="./clock-observation.json">clock checks</a> · <a href="./classic.html">classic view</a> · <a href="https://github.com/yukimurata0421/arena-eval-engine" rel="noopener">project ↗</a></p>
     </footer>
   </div>

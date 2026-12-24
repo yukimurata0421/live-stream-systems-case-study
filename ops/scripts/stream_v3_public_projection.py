@@ -4,11 +4,13 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
 import sys
 import time
+from http.client import HTTPException
 from urllib.request import ProxyHandler, build_opener
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -34,8 +36,8 @@ def command(args, *, env=None, timeout=30, cwd=None):
     return json.loads(r.stdout)
 
 
-def local_url(url):
-    with build_opener(ProxyHandler({})).open(url,timeout=5)as r:raw=r.read(MAX_BYTES+1)
+def local_url(url, *, timeout=5):
+    with build_opener(ProxyHandler({})).open(url,timeout=timeout)as r:raw=r.read(MAX_BYTES+1)
     if len(raw)>MAX_BYTES:raise ValueError('public_source_too_large')
     return json.loads(raw)
 
@@ -55,6 +57,74 @@ def wrap(value, started, finished):
     return {'value':value,'boot_id':finished.boot,'generated_mono':mono}
 
 
+def prom(q, *, at=None):
+    from urllib.parse import urlencode
+    params = {'query': q}
+    if at is not None:
+        params['time'] = at
+    response = local_url('http://127.0.0.1:9090/api/v1/query?' + urlencode(params),
+                         timeout=1 if at is not None else 5)
+    if response.get('status') != 'success' or (at is not None and response.get('warnings')):
+        raise ValueError('query_failed')
+    return response['data']['result']
+
+
+def storage_observability(generated_at):
+    """Publish only fixed states and aggregates from one verified rule evaluation."""
+    rules = ('sample_at', 'headroom_bytes', 'pressure_level', 'images_level', 'backup_state')
+    inputs = ('sampled_at', 'images_required', 'images_pinned', 'shared_node')
+    recorded = 'stream_v3:dell_storage_'
+    raw = 'stream_v3_dell_storage_'
+    try:
+        # An instant lookup respects stale markers. Pin the counts to that evaluation,
+        # even if a later scrape has arrived since the rules ran.
+        stamp, = prom('timestamp(' + recorded + 'sample_at)', at=generated_at)
+        tick = float(stamp['value'][1])
+        if stamp['metric'] or not 0 <= generated_at - tick <= 75:
+            return None
+        names = {recorded + k: k for k in rules} | {raw + k: k for k in inputs}
+        rows = prom('{__name__=~"' + '|'.join(names) + '"}[75s]', at=tick)
+        values = {}
+        scrape = None
+        for row in rows:
+            labels = row['metric']
+            key = names[labels['__name__']]
+            ts, number = row['values'][-1]
+            if key in inputs:
+                if labels.get('job') != 'stream_v3_dell_storage' or not 0 <= tick - ts <= 75:
+                    return None
+                if scrape is None:
+                    scrape = (ts, labels['instance'])
+                if scrape != (ts, labels['instance']):
+                    return None
+            elif ts != tick or set(labels) != {'__name__'}:
+                return None
+            n = float(number)
+            if key in values or not isinstance(number, str) or not math.isfinite(n) or not n.is_integer():
+                return None
+            values[key] = int(n)
+        observed = values['sample_at']
+        protected, required = values['images_pinned'], values['images_required']
+        if not (observed == values['sampled_at'] and -2 <= generated_at - observed <= 120
+                and 0 <= protected <= required and 0 < required <= 2**31 - 1
+                and abs(values['headroom_bytes']) < 2**63 and values['shared_node'] in (0, 1)):
+            return None
+        images = {0: 'protected', 1: 'unprotected', 2: 'mismatch'}[values['images_level']]
+        if images != 'mismatch' and (images == 'protected') != (protected == required):
+            return None
+        return {
+            'observed_at': observed,
+            'headroom_gb': round(values['headroom_bytes'] / 1_000_000_000, 1),
+            'storage': {0: 'normal', 1: 'watch', 2: 'critical'}[values['pressure_level']],
+            'images': images, 'images_protected': protected, 'images_required': required,
+            'backup': {0: 'idle', 1: 'starting', 2: 'ready', 3: 'missing'}[values['backup_state']],
+            'shared_host': bool(values['shared_node']),
+        }
+    except (OSError, HTTPException, ValueError, KeyError, IndexError, TypeError, AttributeError, OverflowError):
+        # This optional observation must never suppress a live delivery update.
+        return None
+
+
 def build(state_root, previous=None, *, report_root=ROOT):
     import reliability_projection as reliability
     import collect_clock_public as clocks
@@ -68,10 +138,6 @@ def build(state_root, previous=None, *, report_root=ROOT):
     def query(base,path,params):
         from urllib.parse import urlencode
         return local_url(base+path+'?'+urlencode(params))
-    def prom(q):
-        v=query('http://127.0.0.1:9090','/api/v1/query',{'query':q})
-        if v.get('status')!='success':raise ValueError('query_failed')
-        return v['data']['result']
     legacy.prom_query=prom
     def prom_range(q,start,end,step):
         v=query('http://127.0.0.1:9090','/api/v1/query_range',{'query':q,'start':start,'end':end,'step':step})
@@ -88,6 +154,7 @@ def build(state_root, previous=None, *, report_root=ROOT):
     legacy.loki_query=loki
     def prometheus_value():
         value = legacy.collect_prometheus()
+        value['observability'] = storage_observability(value['generated_at'])
         source = upload_samples.read_json(state_root/'subsystems_status.json', MAX_BYTES)
         if not isinstance(source, dict):
             source = {}

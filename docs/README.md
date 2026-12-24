@@ -26,6 +26,7 @@ for a path that fits their role.
 | What is the difference between a missing observation and a failed service? | [Observation contract](v3/observation-standardization.md), then [notification time](v3/notification-observation-time.md). |
 | Does the running source match the reviewed release? | [Release provenance](v3/observation-release-provenance.md). |
 | Why was the previous recovery design replaced? | [Decision record](v3/oci-route-simplification-decision.md). |
+| Why did the backup also stop when storage ran low? | [December 23 incident](operational-case-studies.md#13-one-full-disk-blocked-both-senders) and [recovery space](v3/stream-storage.md). |
 | Why were these hosts, CPU, and GPU selected? | [Hardware selection](hardware-selection.md). |
 | How was the same YouTube URL verified over 200 days? | [Continuity evidence](same-url-continuity-evidence.md). |
 | What was measured, tested, or left unknown? | [Scorecard](operational-scorecard.md). |

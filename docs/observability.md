@@ -17,6 +17,8 @@ use v3 source labels and current runtime evidence.
 Key signal groups:
 
 - local FFmpeg process and TCP ingest state
+- [disk headroom, recovery image protection and backup readiness](v3/stream-storage.md#monitoring-and-notification),
+  including the age of the storage sample and shared placement
 - k3s runtime status and in-container probes
 - upload throughput, `notsent`, `unacked`, and `lastsnd` samples
 - FIFO output transport: connection generation, same-process output

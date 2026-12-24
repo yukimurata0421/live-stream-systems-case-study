@@ -30,6 +30,24 @@ moves source queries, sanitization and JSON generation to arena-server. The
 current bundle preserves Reliability v6; the dated v5 port and individual
 collector sources remain historical references.
 
+## Storage Observability
+
+The [Observability section](https://yukimurata0421.dev/#observability) reads
+an optional `observability` object in `stream-v3-prometheus.json`.
+The [owner-side projection](../../ops/scripts/stream_v3_public_projection.py)
+selects one rule evaluation and its underlying scrape. It exports only
+`observed_at`, `headroom_gb` (decimal GB, one decimal place), `storage`,
+`images`, `images_protected`, `images_required`, `backup` and `shared_host`.
+The [storage contract](stream-storage.md) defines these measurements. The
+eight source files and the system check count stay unchanged.
+
+A rule evaluation older than 75 seconds, an observation older than 120
+seconds at generation, inconsistent values or a failed query yield `null`.
+The browser clears the values to Unknown when the feed exceeds 180 seconds
+or the sample exceeds 300 seconds. It can retain the last observation time
+in JST. Neither a refresh nor a successful upload resets that time. Missing
+storage data leaves other public observations available.
+
 ## Data Flow
 
 ```text

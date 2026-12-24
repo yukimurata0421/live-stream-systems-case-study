@@ -109,6 +109,15 @@ The upload-source recovery check reads only bounded current and immediately
 rotated raw tails, preserving timestamps, plus matching Prometheus evidence.
 Historical SLO coverage is not rewritten when current measurement recovers.
 
+## Critical Storage Notifications
+
+The [storage rules](stream-storage.md#monitoring-and-notification) open
+episodes only for critical pressure, missing or changed recovery
+dependencies, or a backup request that remains short of Ready replicas for
+90 seconds. No periodic reminder is sent. Fresh evidence must confirm
+resolution. A missing measurement, an early warning or an unprotected image
+alone stays on the dashboard. No storage rule triggers recovery actions.
+
 ## Event Classes
 
 | Event | Notification class | Evidence |
